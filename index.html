@@ -1414,6 +1414,7 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 :root[data-theme=light] .tabs button,:root[data-theme=light] .tb button{color:var(--mute)}
 :root[data-theme=light] .tabs button.on,:root[data-theme=light] .tb button.on{color:var(--ink)}
 /* desktop windows: pointer devices get the sidebar from 760px, and the bottom nav never overlaps content */
+.vmenu .ccfind{color:var(--ac,#ffb020);font-weight:700;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}.vmenu em{display:block;font-style:normal;font-size:.72rem;color:#9aa1ad;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com" crossorigin><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://archive.org" crossorigin><link rel="dns-prefetch" href="https://archive.org"><link rel="preconnect" href="https://miqxdcihveangntqucib.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -5593,6 +5594,58 @@ if(typeof role!=="undefined"&&role==="admin")alStart();
   document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-install][role=button]")){e.preventDefault();install()}});
   if(ios){side();later(6000)}
   window.__mxInstall={set:function(p){dp=p;side();later(300)}};
+})();
+</script>
+<script>
+/* ============ Find subtitles online (open source: Wyzie Subs / OpenSubtitles via the subs-find function) ============ */
+(function(){
+  var srt2vtt=function(t){t=String(t||"").replace(/\r/g,"").replace(/^﻿/,"");return /^WEBVTT/.test(t)?t:"WEBVTT\n\n"+t.replace(/(\d+:\d+:\d+),(\d+)/g,"$1.$2")};
+  var found=[];
+  var langs=function(){var l=(navigator.language||"en").slice(0,2).toLowerCase();return l==="en"?"en":l+",en"};
+  var menu=function(h){var m=$("#vmenu");if(!m)return;m.innerHTML=h;m.dataset.k="ccfind";m.className="vmenu k-ccfind";m.hidden=false;if(window.showVc)showVc()};
+  var back='<div class="mhd"><button data-vc="m:cc" aria-label="Back">‹ Back</button><span>Find subtitles online</span></div>';
+  var msg=function(t){menu(back+'<p class="mnone">'+t+'</p>')};
+  var search=async function(lang){
+    if(typeof cur==="undefined"||!cur||!P)return;
+    msg("Searching…");
+    var b={title:cur.title,year:cur.release_year,type:cur.type,languages:lang||langs()};
+    if(cur.type==="series"&&typeof ep!=="undefined"&&ep){b.season=ep.season_number;b.episode=ep.episode_number}
+    try{
+      var r=await sb.functions.invoke("subs-find",{body:b});
+      var d=r&&r.data;
+      if(r&&r.error&&!d)return msg("Could not reach the subtitle service. Check your connection and try again.");
+      if(d&&d.error==="not_configured")return msg("Online subtitles are not set up yet. The site owner must add the subtitle keys in Supabase.");
+      if(d&&d.error==="title_not_found")return msg("This title was not found in the subtitle database.");
+      if(!d||d.error)return msg("Subtitle search failed. Try again later.");
+      found=d.rows||[];
+      if(!found.length)return msg("No subtitles found for this title in that language.");
+      menu(back+found.map(function(x,i){return'<button data-vc="ccget:'+i+'">'+esc(x.display||x.lang)+(x.hi?" (HI)":"")+'<em>'+esc((x.name||x.format||"").slice(0,40))+'</em></button>'}).join(""));
+    }catch(e){msg("Subtitle search failed. Try again later.")}
+  };
+  var get=async function(i){
+    var x=found[i];if(!x||!P)return;
+    ptoast("Downloading subtitles…",1500,"cc");
+    try{
+      var r=await sb.functions.invoke("subs-find",{body:{fetch:x.url}});
+      var t=r&&r.data&&r.data.text;if(!t)throw 0;
+      var u=URL.createObjectURL(new Blob([srt2vtt(t)],{type:"text/vtt"}))+"#f.vtt";
+      P.subs.push({label:(x.display||x.lang||"Subtitles")+" (online)",url:u});
+      await ccLoad(P.subs.length-1);var m=$("#vmenu");if(m)m.hidden=true;
+      ptoast("Subtitles added",1800,"cc");
+    }catch(e){ptoast("Could not download that subtitle",2500,"cc")}
+  };
+  var _sm=window.showMenu;
+  window.showMenu=function(kind){
+    _sm.apply(this,arguments);
+    if(kind==="cc"){var m=$("#vmenu");if(m&&!m.hidden&&!m.querySelector("[data-vc='ccfind']"))m.insertAdjacentHTML("beforeend",'<button data-vc="ccfind" class="ccfind">\u{1F50E} Find subtitles online</button>')}
+  };
+  var _v=window.vctl;
+  window.vctl=function(a){
+    var p=String(a).split(":");
+    if(p[0]==="ccfind"){search();return}
+    if(p[0]==="ccget"){get(+p[1]);return}
+    return _v(a);
+  };
 })();
 </script>
 </body>
