@@ -1720,6 +1720,15 @@ try{
           <textarea id="sbPaste" rows="4" spellcheck="false" placeholder="John Wick: Chapter 4 | EN | https://...en.vtt&#10;Breaking Bad S1E3 | FR | https://...fr.srt"></textarea>
           <div class="tbtns"><button type="button" class="btn" id="sbAdd">Add pasted links</button></div>
         </details>
+        <details class="bvd" id="soBox"><summary>Or find subtitles online (Wyzie Sub, SubDL, OpenSubtitles)</summary>
+          <p class="note">Use your own free API key. Keys are saved only in this browser.</p>
+          <div class="sbg"><select id="soP" aria-label="Subtitle source"><option value="wyzie">Wyzie Sub</option><option value="subdl">SubDL</option><option value="opensubtitles">OpenSubtitles</option></select><input id="soK" type="password" autocomplete="off" spellcheck="false" placeholder="API key" aria-label="API key"></div>
+          <div class="sbg" id="soOs" hidden><input id="soU" autocomplete="off" spellcheck="false" placeholder="OpenSubtitles username (optional, needed to download)" aria-label="OpenSubtitles username"><input id="soW" type="password" autocomplete="off" placeholder="Password" aria-label="OpenSubtitles password"></div>
+          <div class="sbg"><select id="soT" aria-label="Title"></select><input id="soL" value="en" maxlength="12" placeholder="Language, e.g. en" aria-label="Language code"></div>
+          <div class="sbg" id="soS" hidden><input id="soSe" type="number" min="1" value="1" aria-label="Season"><input id="soEp" type="number" min="1" value="1" aria-label="Episode"></div>
+          <div class="tbtns"><button type="button" class="btn" id="soGo">Search</button></div>
+          <div id="soR"></div>
+        </details>
         <div class="bvs1"><b>2. Check where each one goes</b><span id="sbCount" class="bvsel"></span></div>
         <div id="sbList"></div>
       </div>
@@ -5646,6 +5655,56 @@ if(typeof role!=="undefined"&&role==="admin")alStart();
     if(p[0]==="ccget"){get(+p[1]);return}
     return _v(a);
   };
+})();
+</script>
+<script>
+/* ============ Admin: find subtitles online with your own API keys (Wyzie Sub / SubDL / OpenSubtitles) ============ */
+(function(){
+  var KEYS={wyzie:"mx_sub_wyzie",subdl:"mx_sub_subdl",opensubtitles:"mx_sub_os"};
+  var srt2vtt=function(t){t=String(t||"").replace(/\r/g,"").replace(/^﻿/,"");return /^WEBVTT/.test(t)?t:"WEBVTT\n\n"+t.replace(/(\d+:\d+:\d+),(\d+)/g,"$1.$2")};
+  var rows=[],E={no_key:"Paste your API key first.",bad_key:"That API key was not accepted.",not_configured:"Add your TMDB API key first (Import from TMDB) for Wyzie searches.",title_not_found:"Title not found.",search_failed:"The subtitle service did not answer. Try again later.",need_login:"OpenSubtitles needs your username and password to download.",bad_login:"OpenSubtitles login failed.",quota_or_failed:"Download limit reached or not available.",no_subtitle_in_zip:"No subtitle file inside the download.",download_failed:"Download failed."};
+  var g=function(i){return document.getElementById(i)};
+  var m=function(t,bad){try{bvMsg(t,!!bad)}catch(e){}};
+  var fillTitles=function(){var el=g("soT");if(!el)return;var cur=el.value,t=sbTitles();el.innerHTML='<option value="">Pick a title…</option>'+t.map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.title)+(x.release_year?" ("+esc(x.release_year)+")":"")+(x.type==="series"?" • series":"")+'</option>'}).join("");el.value=cur};
+  var sync=function(){var p=g("soP").value;g("soK").value=tmLS.get(KEYS[p]);g("soOs").hidden=p!=="opensubtitles";if(p==="opensubtitles")g("soU").value=tmLS.get("mx_sub_osu")};
+  var tsel=function(){var t=sbTitles().find(function(x){return String(x.id)===String(g("soT").value)});g("soS").hidden=!(t&&t.type==="series");return t};
+  document.addEventListener("toggle",function(e){if(e.target&&e.target.id==="soBox"&&e.target.open){fillTitles();sync()}},true);
+  document.addEventListener("change",function(e){if(!e.target)return;if(e.target.id==="soP")sync();if(e.target.id==="soT")tsel()});
+  document.addEventListener("input",function(e){if(!e.target)return;var id=e.target.id;if(id==="soK")tmLS.set(KEYS[g("soP").value],e.target.value.trim());if(id==="soU")tmLS.set("mx_sub_osu",e.target.value.trim())});
+  var body=function(extra){var p=g("soP").value;return Object.assign({provider:p,key:g("soK").value.trim(),tmdbKey:(typeof dbKey!=="undefined"&&dbKey)||"",osUser:g("soU").value.trim(),osPass:g("soW").value},extra)};
+  var go=async function(){
+    var t=tsel();if(!t)return m("Pick a title first.",1);
+    if(!g("soK").value.trim())return m(E.no_key,1);
+    var b=body({op:"search",title:t.title,year:t.release_year,type:t.type,languages:(g("soL").value||"en").trim()});
+    if(t.type==="series"){b.season=+g("soSe").value||1;b.episode=+g("soEp").value||1}
+    var btn=g("soGo");btn.disabled=true;g("soR").innerHTML="";m("Searching…");
+    try{
+      var r=await sb.functions.invoke("subs-find",{body:b}),d=r&&r.data;
+      if(!d)return m("Could not reach the subtitle service.",1);
+      if(d.error)return m(E[d.error]||"Search failed.",1);
+      rows=d.rows||[];
+      if(!rows.length)return m("No subtitles found. Try another language code or source.",1);
+      m("Found "+rows.length+". Tap Add on the ones you want.");
+      g("soR").innerHTML=rows.map(function(x,i){return'<div class="sbr"><div class="bvgh"><b title="'+esc(x.name)+'">'+esc((x.display||x.lang||"")+" • "+(x.name||x.format||""))+'</b><button type="button" class="btn" data-soadd="'+i+'" style="padding:6px 14px">Add</button></div></div>'}).join("");
+    }catch(e){m("Search failed.",1)}finally{btn.disabled=false}
+  };
+  var add=async function(i,btn){
+    var x=rows[i],t=tsel();if(!x||!t)return;
+    btn.disabled=true;btn.textContent="…";
+    try{
+      var r=await sb.functions.invoke("subs-find",{body:body({op:"get",ref:x.ref})}),d=r&&r.data;
+      if(!d||d.error||!d.text){btn.disabled=false;btn.textContent="Add";return m(E[d&&d.error]||"Download failed.",1)}
+      var lab=String(x.lang||g("soL").value||"en").toUpperCase().replace(/\|/g," ").slice(0,24);
+      var f=new File([srt2vtt(d.text)],"online."+lab.toLowerCase()+".vtt",{type:"text/vtt"});
+      var isS=t.type==="series";
+      sbRows.push({name:t.title+(isS?" S"+(+g("soSe").value||1)+"E"+(+g("soEp").value||1):"")+" ("+lab+")",file:f,url:"",label:lab,t:{id:t.id,type:t.type,s:isS?(+g("soSe").value||1):null,e:isS?(+g("soEp").value||1):null}});
+      sbDraw();btn.textContent="Added";m("Added. Review below, then save.");
+    }catch(e){btn.disabled=false;btn.textContent="Add";m("Download failed.",1)}
+  };
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-soadd]");if(a){add(+a.dataset.soadd,a);return}
+    if(e.target.id==="soGo")go();
+  });
 })();
 </script>
 </body>
