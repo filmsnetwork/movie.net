@@ -2,7 +2,7 @@
   "id": "./",
   "name": "movies.net",
   "short_name": "movies.net",
-  "description": "Watch movies and series, keep a watch list and pick up where you left off.",
+  "description": "Discover movies, series and K-dramas, save favorites to My List, and continue watching right where you stopped.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
@@ -25,8 +25,8 @@
   "screenshots": [
     {"src": "screenshots/wide-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Home"},
     {"src": "screenshots/wide-library.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Library"},
-    {"src": "screenshots/narrow-home.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "Home"},
-    {"src": "screenshots/narrow-library.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "Library"}
+    {"src": "screenshots/narrow-home.png", "sizes": "540x1047", "type": "image/png", "form_factor": "narrow", "label": "Home"},
+    {"src": "screenshots/narrow-library.png", "sizes": "540x1072", "type": "image/png", "form_factor": "narrow", "label": "Library"}
   ],
   "shortcuts": [
     {"name": "Search", "short_name": "Search", "url": "./?v=search", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
