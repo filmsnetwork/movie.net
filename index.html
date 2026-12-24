@@ -1268,6 +1268,21 @@ section[id^=hs-]{scroll-margin-top:calc(var(--th,60px) + 8px)}
 #vp .vep button.epc{background:rgba(255,255,255,.06)}
 #vp .vep button.epc.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:#fff}
 #vp .vep .epc b{color:#fff}
+#vp .vep .epc .th{width:128px;overflow:hidden}
+#vp .vep .epc .th .pb{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;color:#fff}
+#vp .vep .epc .th .pb svg{width:18px;height:18px}
+#vp .vep .epc .th em{position:absolute;left:6px;bottom:7px;font-style:normal;font-size:.68rem;background:rgba(0,0,0,.7);padding:2px 6px;border-radius:6px}
+#vp .vep .epc .th s{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3);text-decoration:none}
+#vp .vep .epc .th u{display:block;height:100%;background:var(--ac);text-decoration:none}
+#vp .vep .epc .tx{min-width:0;flex:1}
+#vp .vep .epc.on .pb{background:var(--ac);color:var(--onac)}
+@media (orientation:landscape){
+#vp .vep{left:0!important;right:auto!important;top:0!important;bottom:0!important;margin:0!important;transform:none!important;width:min(360px,50%)!important;max-width:none!important;height:100%!important;max-height:100%!important;border-radius:0 18px 18px 0!important;box-sizing:border-box;overflow-y:auto;animation:none!important;padding-left:env(safe-area-inset-left)}
+#vp .vep .shd{padding:12px 12px 8px}
+#vp .vep .eplist{padding:0 10px}
+#vp .vep .epc .th{width:104px}
+#vp .vep button.epc,#vp .vep button.epc.on{padding:6px}
+}
 #vp,#vp video,#vp .vc{touch-action:none}
 #vp .vvg{display:none!important}
 #vp .mslide{height:min(44%,210px);width:44px;top:44%;gap:8px;touch-action:none;z-index:2}
@@ -1448,7 +1463,7 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 #vp .mrow [data-vc=pip]{display:grid}
 #vp .mrow #vcc{font-size:.85rem;padding:0 6px}
 #vp .vtm{font-size:.72rem;margin-left:2px}
-#vp #vnx,#vp #veps{order:-2}
+#vp #vpv,#vp #vnx,#vp #veps{order:-2}
 #vp .vbrk{display:block;order:-1;flex-basis:100%;height:0}
 }
 </style>
@@ -3770,6 +3785,8 @@ const progSet=(id,t,d,done)=>{if(!id)return;try{
   localStorage.setItem("mxp:"+id,JSON.stringify(r))}catch(e){}};
 const epList=()=>[...eps].sort((a,b)=>a.season_number-b.season_number||a.episode_number-b.episode_number);
 const nextEpOf=()=>{if(!cur||cur.type!=="series"||!eps.length)return null;const l=epList(),i=l.findIndex(e=>ep&&e.id===ep.id);return l[(i<0?0:i)+1]||null};
+const prevEpOf=()=>{if(!cur||cur.type!=="series"||!eps.length)return null;const l=epList(),i=l.findIndex(e=>ep&&e.id===ep.id);return i>0?l[i-1]:null};
+function prevEp(){const n=prevEpOf();if(!n)return;ep=n;season=n.season_number;drawEps();play(n.video_url)}
 function nextEp(){const n=nextEpOf();if(!n)return;ep=n;season=n.season_number;drawEps();play(n.video_url)}
 function playerStop(){trackStop();if(P&&P.hl){try{P.hl.destroy()}catch(e){}}if(P&&P.ac){try{P.ac.close()}catch(e){}}P=null}
 
@@ -3966,6 +3983,7 @@ function mountPlayer(src,alt,o){
         <span class="vtm"><span id="vt1">0:00</span> / <span id="vt2">0:00</span></span>
         <b class="vfill"></b>
         <b class="vbrk"></b>
+        <button id="vpv" data-vc="prev" aria-label="Previous episode" ${prevEpOf()?"":"hidden"}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z"/></svg></button>
         <button id="vnx" data-vc="next" aria-label="Next episode" ${nextEpOf()?"":"hidden"}>${IC.next}</button>
         <button id="veps" data-vc="eps" ${tvs?"":"hidden"}>Episodes</button>
         <button id="vcc" data-vc="m:cc" aria-label="Subtitles (c)">Subtitles</button>
@@ -4105,6 +4123,7 @@ function vctl(a){
   else if(c==="mute"){P.muted=!P.muted;volApply();ptoast(P.muted?"Muted":"Volume: "+Math.round(P.vol*100)+"%",1200,"vol")}
   else if(c==="fs")fsToggle();
   else if(c==="next")nextEp();
+  else if(c==="prev")prevEp();
   else if(c==="eps")showEps();
   else if(c==="cc"){if(P.subs.length>1)showMenu("cc");else ccLoad(P.cc>=0?-1:0)}
   else if(c==="rp"){P.seekTo(P.resume||0);v.play().catch(()=>{});const e=document.querySelector('#vt [data-k="rp"]');if(e)e.remove()}
@@ -4850,9 +4869,16 @@ window.showEps=function(){
  const ss=[...new Set(eps.map(x=>x.season_number))].sort((a,b)=>a-b);
  const l=eps.filter(x=>x.season_number===season).sort((a,b)=>a.episode_number-b.episode_number);
  const bg=cur.backdrop_url||cur.poster_url||"";
- e.innerHTML=`<div class="shd"><h4>Episodes<small>${esc(cur.title)}</small></h4><select id="vepss" aria-label="Season">${ss.map(s=>`<option value="${s}"${s===season?" selected":""}>Season ${s}</option>`).join("")}</select><button class="x" data-vc="x" aria-label="Close">${XI}</button></div>`
-  +`<div class="eplist">${l.map(x=>`<button class="epc${ep&&ep.id===x.id?" on":""}" data-act="ep" data-eid="${esc(x.id)}"><span class="th" style="${bg?`background-image:url('${esc(cssUrl(bg))}')`:""}"><i>E${esc(x.episode_number)}</i></span><span><b>${esc(x.title||"Episode "+x.episode_number)}</b><small>${ep&&ep.id===x.id?"Now playing":"Season "+esc(x.season_number)+" • Episode "+esc(x.episode_number)}</small></span></button>`).join("")}</div>`;
+ const row=x=>{
+  const on=ep&&ep.id===x.id,pr=progGet(x.id)||{},y=x.video_url?ytId(x.video_url):null;
+  const img=y?"https://i.ytimg.com/vi/"+y.split(/[?&]/)[0]+"/mqdefault.jpg":bg;
+  const pct=pr.done?100:pr.d>0?Math.min(100,Math.round(pr.t/pr.d*100)):0;
+  const note=on?"Now playing":pr.done?"\u2713 Watched":pct?Math.max(1,Math.round((pr.d-pr.t)/60))+" min left":"Not watched";
+  return `<button class="epc${on?" on":""}" data-act="ep" data-eid="${esc(x.id)}"><span class="th" style="${img?`background-image:url('${esc(cssUrl(img))}')`:""}"><span class="pb">${IC.play}</span><em>E${esc(x.episode_number)}</em>${pct?`<s><u style="width:${pct}%"></u></s>`:""}</span><span class="tx"><b>${esc(x.episode_number)}. ${esc(x.title||"Episode "+x.episode_number)}</b><small>${note}</small></span></button>`};
+ e.innerHTML=`<div class="shd"><h4>Episodes<small>${esc(cur.title)} \u2022 ${l.length} episode${l.length===1?"":"s"}</small></h4><select id="vepss" aria-label="Season">${ss.map(s=>`<option value="${s}"${s===season?" selected":""}>Season ${s}</option>`).join("")}</select><button class="x" data-vc="x" aria-label="Close">${XI}</button></div>`
+  +`<div class="eplist">${l.map(row).join("")}</div>`;
  e.hidden=false;showVc();
+ const c=e.querySelector(".epc.on");if(c)c.scrollIntoView({block:"nearest"});
 };
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="vepss"){season=+e.target.value;$("#vep").hidden=true;showEps()}});
 
