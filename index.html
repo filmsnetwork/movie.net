@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*; connect-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://drive.google.com https://archive.org; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*; connect-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://drive.google.com https://archive.org; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d0f13">
 <meta name="description" content="Watch movies and series on movies.net.">
@@ -4029,6 +4029,7 @@ function mountPlayer(src,alt,o){
   };
   P.seekBy=x=>seekTo(pos()+x);P.seekTo=seekTo;
   attach(srcs[P.qi].u,o.hls);
+  if(window.castLoad)castLoad();
   v.style.filter=PIC_CSS[P.pic];
   $("#vq").disabled=srcs.length<2;
   volApply();
@@ -4671,11 +4672,11 @@ init();
 (()=>{
 const sv=(b,x)=>`<svg viewBox="0 0 24 24">${b}</svg>`;
 Object.assign(IC,{
- bk:sv('<path class="s" d="M15 5l-7 7 7 7"/>'),
- lock:sv('<rect class="s" x="5" y="11" width="14" height="9" rx="2"/><path class="s" d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
- unlock:sv('<rect class="s" x="5" y="11" width="14" height="9" rx="2"/><path class="s" d="M8 11V8a4 4 0 0 1 7.4-2"/>'),
- pip:sv('<rect class="s" x="3" y="5" width="18" height="14" rx="2"/><rect x="11.5" y="11" width="7" height="5" rx="1"/>'),
- cast:sv('<path class="s" d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path class="s" d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.6" cy="20" r="1.2"/>'),
+ bk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/></svg>',
+ unlock:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 1C15.24 1 13 3.24 13 6V8H4C2.9 8 2 8.89 2 10V20C2 21.11 2.9 22 4 22H16C17.11 22 18 21.11 18 20V10C18 8.9 17.11 8 16 8H15V6C15 4.34 16.34 3 18 3C19.66 3 21 4.34 21 6V8H23V6C23 3.24 20.76 1 18 1M10 13C11.1 13 12 13.89 12 15C12 16.11 11.11 17 10 17C8.9 17 8 16.11 8 15C8 13.9 8.9 13 10 13Z"/></svg>',
+ pip:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,11H11V17H19V11M23,19V5C23,3.88 22.1,3 21,3H3A2,2 0 0,0 1,5V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19M21,19H3V4.97H21V19Z"/></svg>',
+ cast:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1,10V12A9,9 0 0,1 10,21H12C12,14.92 7.07,10 1,10M1,14V16A5,5 0 0,1 6,21H8A7,7 0 0,0 1,14M1,18V21H4A3,3 0 0,0 1,18M21,3H3C1.89,3 1,3.89 1,5V8H3V5H21V19H14V21H21A2,2 0 0,0 23,19V5C23,3.89 22.1,3 21,3Z"/></svg>',
  dots:sv('<circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>'),
  sun:sv('<circle class="s" cx="12" cy="12" r="4"/><path class="s" d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>'),
  head:sv('<path class="s" d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect class="s" x="3" y="14" width="4" height="6" rx="1.5"/><rect class="s" x="17" y="14" width="4" height="6" rx="1.5"/>'),
@@ -4752,7 +4753,7 @@ const setHtml=()=>{const v=$("#vid"),r=v?v.playbackRate:1;
  +`<button data-vc="share">${IC.share}<span>Share</span></button>`};
 const ccHtml=()=>{
  const row=(val,t,on,x)=>`<button class="${on?"on":""}" data-vc="set:cc:${val}">${t}${x||""}</button>`;
- let h=`<div class="mhd"><span>All Subtitles</span><button data-vc="subsz" aria-label="Subtitle size">${IC.gear}</button></div>`;
+ let h=`<div class="mhd"><span>All Subtitles</span><button data-vc="subsz" aria-label="Subtitle size">Aa</button></div>`;
  if(!P.subs.length)return h+`<p class="mnone">No subtitles have been added for this video.</p>`;
  h+=row(-1,"Off",P.cc<0&&!P.tr)+P.subs.map((x,i)=>row(i,esc(x.label),P.cc===i&&!P.tr)).join("");
  return h+LANGS.map(([c,n])=>row("t-"+c,n,P.tr===c,"<em>Automatic Translation</em>")).join("");
@@ -4802,6 +4803,40 @@ window.applySet=function(kind,val){
  _as(kind,val);
 };
 
+/* cast to TV: Google Cast (Chromecast / Android TV), AirPlay on iPhone, else the browser's own picker */
+let castState=0;
+function castLoad(){
+ if(castState||!window.chrome)return;castState=1;
+ window.__onGCastApiAvailable=ok=>{if(!ok)return;try{
+  cast.framework.CastContext.getInstance().setOptions({receiverApplicationId:chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,autoJoinPolicy:chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED});castState=2}catch(e){}};
+ const s=document.createElement("script");s.src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1";s.onerror=()=>{castState=0;s.remove()};document.head.appendChild(s);
+}
+window.castLoad=castLoad;
+async function castNow(v){
+ if(v.webkitShowPlaybackTargetPicker){v.webkitShowPlaybackTargetPicker();return}
+ const raw=P&&(P.srcs[P.qi]||{}).u;let u="";try{u=new URL(raw,location.href).href}catch(e){}
+ if(!/^https?:/.test(u)){toast("This video is stored on this device, so it cannot be cast");return}
+ if(castState===2){
+  try{
+   const ctx=cast.framework.CastContext.getInstance();let s=ctx.getCurrentSession();
+   const now=s&&s.getMediaSession();
+   if(now&&now.media&&now.media.contentId===u){ctx.endCurrentSession(true);toast("Stopped casting");return}
+   if(!s){await ctx.requestSession();s=ctx.getCurrentSession()}
+   const path=u.split(/[?#]/)[0].toLowerCase();
+   const mi=new chrome.cast.media.MediaInfo(u,path.endsWith(".m3u8")?"application/x-mpegURL":path.endsWith(".webm")?"video/webm":"video/mp4");
+   mi.metadata=new chrome.cast.media.GenericMediaMetadata();mi.metadata.title=cur.title+(cur.type==="series"&&ep?" S"+ep.season_number+" E"+ep.episode_number:"");
+   const r=new chrome.cast.media.LoadRequest(mi);r.currentTime=v.currentTime||0;
+   await s.loadMedia(r);v.pause();toast("Playing on your TV");
+  }catch(e){const c=String(e&&e.code||e);if(c!=="cancel")toast(c==="receiver_unavailable"?"No TV found. Use the same Wi-Fi as your TV.":"The TV could not play this video")}
+  return;
+ }
+ castLoad();
+ if(!v.remote||!v.remote.prompt){toast("Casting is not supported in this browser. Try Chrome.");return}
+ v.remote.prompt().catch(e=>{const n=e&&e.name;
+  if(n==="NotAllowedError"||n==="AbortError")return;
+  toast(n==="NotFoundError"?"No TV found. Use the same Wi-Fi as your TV.":"This video cannot be cast from this browser")});
+}
+
 /* commands */
 const _vc=vctl;
 window.vctl=function(a){
@@ -4814,7 +4849,7 @@ window.vctl=function(a){
   return;
  }
  if(c==="share"){$("#vmenu").hidden=true;shareTitle(cur);return}
- if(c==="cast"){if(v.remote&&v.remote.prompt)v.remote.prompt().catch(()=>{});else toast("Casting is not supported in this browser");return}
+ if(c==="cast"){castNow(v);return}
  if(c==="tog"){
   prefs[k]=k==="fsm"?prefs.fsm===false:!prefs[k];savePrefs();
   if(k==="fsm"){if(prefs.fsm)enterFs($("#detail"));else if(document.fullscreenElement)document.exitFullscreen()}
