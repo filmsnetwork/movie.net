@@ -1416,6 +1416,43 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 /* desktop windows: pointer devices get the sidebar from 760px, and the bottom nav never overlaps content */
 .vmenu .ccfind{color:var(--ac,#ffb020);font-weight:700;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}.vmenu em{display:block;font-style:normal;font-size:.72rem;color:#9aa1ad;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
+<style>
+/* simple player controls */
+#vp .mbot{background:linear-gradient(transparent,rgba(0,0,0,.85));border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0;gap:2px;padding:18px 16px calc(8px + env(safe-area-inset-bottom))}
+#vp .vs::-webkit-slider-runnable-track,#vp .vs:hover::-webkit-slider-runnable-track,#vp .vs:active::-webkit-slider-runnable-track{height:4px}
+#vp .vs::-webkit-slider-thumb,#vp .vs:hover::-webkit-slider-thumb,#vp .vs:active::-webkit-slider-thumb{width:4px;height:4px;margin:0;background:transparent;box-shadow:none;transform:none}
+#vp .vs::-moz-range-thumb{width:4px;height:4px;background:transparent}
+#vp .mrow{display:flex;flex-wrap:wrap;gap:4px}
+#vp .mrow button,#vp .mrow #vpp2{background:none;color:#fff;width:auto;min-width:40px;height:40px;border-radius:8px}
+#vp .mrow button svg,#vp .mrow #vpp2 svg{width:26px;height:26px}
+#vp .mrow #vcc,#vp .mrow #veps{padding:0 10px;font-size:.95rem;font-weight:700;background:none}
+#vp .mrow #vq,#vp .mrow #vq:disabled{font-size:.85rem;font-weight:700;color:#d6d6d6;padding:0 6px}
+#vp .mrow button[hidden]{display:none}
+#vp .vtm{font-size:.85rem;color:#d6d6d6;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:4px}
+#vp .vbrk{display:none}
+#vp .mctr{display:flex;gap:clamp(28px,10vw,96px)}
+#vp .mctr .mb{width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.5)!important;border:0;backdrop-filter:none}
+#vp .mctr .mb svg{width:34px;height:34px}
+#vp .mctr .vbig{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.88)!important;color:#15110a}
+#vp .mctr .vbig svg{width:34px;height:34px}
+#vp.sl-b #vbri,#vp.sl-v #vvl{display:flex!important;opacity:1!important}
+/* stop the filter-switch style (.fsw i) leaking into the player */
+#vp .mti i{width:auto;height:auto;background:none;border-radius:0;position:static}
+#vp .mslide .mtr i{position:absolute;width:auto;border-radius:99px;transition:none}
+#vp i::after,#vp i::before{content:none!important}
+@media (max-width:520px){
+#vp .mbot{padding-left:8px;padding-right:8px}
+#vp .mrow{gap:0}
+#vp .mrow button,#vp .mrow #vpp2{min-width:34px;height:36px}
+#vp .mrow button svg,#vp .mrow #vpp2 svg{width:22px;height:22px}
+#vp .mrow [data-vc=pip]{display:grid}
+#vp .mrow #vcc{font-size:.85rem;padding:0 6px}
+#vp .vtm{font-size:.72rem;margin-left:2px}
+#vp #vnx,#vp #veps{order:-2}
+#vp .vbrk{display:block;order:-1;flex-basis:100%;height:0}
+}
+</style>
+
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com" crossorigin><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://archive.org" crossorigin><link rel="dns-prefetch" href="https://archive.org"><link rel="preconnect" href="https://miqxdcihveangntqucib.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -3703,16 +3740,16 @@ $("#eLink").addEventListener("input",()=>drawPe("#eLink","#ePe"));
 /* ---- Website-controlled video player ---- */
 let vcT,P=null;
 const IC={
- play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
- pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
- next:'<svg viewBox="0 0 24 24"><path d="M6 5v14l9-7zM17 5h2v14h-2z"/></svg>',
- vol:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="s" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>',
- mute:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="s" d="m16 9 5 6m0-6-5 6"/></svg>',
- fs:'<svg viewBox="0 0 24 24"><path class="s" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8,5.14V19.14L19,12.14L8,5.14Z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14,19H18V5H14M6,19H10V5H6V19Z"/></svg>',
+ next:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16,18H18V6H16M6,18L14.5,12L6,6V18Z"/></svg>',
+ vol:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/></svg>',
+ mute:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.5,12.43 16.5,12.21 16.5,12Z"/></svg>',
+ fs:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5,5H10V7H7V10H5V5M14,5H19V10H17V7H14V5M17,14H19V19H14V17H17V14M10,17V19H5V14H7V17H10Z"/></svg>',
  cc:'<svg viewBox="0 0 24 24"><rect class="s" x="3" y="5" width="18" height="14" rx="3"/><path class="s" d="M10 10.2a2.2 2.2 0 1 0 0 3.6M16 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>',
- back10:'<svg viewBox="0 0 24 24"><path class="s" d="M5.2 12a7 7 0 1 0 2.1-5M5 3.8v4.2h4.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.4" font-weight="800" fill="currentColor" stroke="none">10</text></svg>',
- fwd10:'<svg viewBox="0 0 24 24"><path class="s" d="M18.8 12a7 7 0 1 1-2.1-5M19 3.8v4.2h-4.2"/><text x="12" y="15.3" text-anchor="middle" font-size="7.4" font-weight="800" fill="currentColor" stroke="none">10</text></svg>',
- gear:'<svg viewBox="0 0 24 24"><path class="s" d="M12 3l1.8 2.4 3-.4.6 3 2.7 1.5-1.2 2.8 1.2 2.8-2.7 1.5-.6 3-3-.4L12 21l-1.8-2.4-3 .4-.6-3-2.7-1.5 1.2-2.8-1.2-2.8 2.7-1.5.6-3 3 .4z"/><circle class="s" cx="12" cy="12" r="3"/></svg>'};
+ back10:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5,3C17.15,3 21.08,6.03 22.47,10.22L20.1,11C19.05,7.81 16.04,5.5 12.5,5.5C10.54,5.5 8.77,6.22 7.38,7.38L10,10H3V3L5.6,5.6C7.45,4 9.85,3 12.5,3M10,12V22H8V14H6V12H10M18,14V20C18,21.11 17.11,22 16,22H14A2,2 0 0,1 12,20V14A2,2 0 0,1 14,12H16C17.11,12 18,12.9 18,14M14,14V20H16V14H14Z"/></svg>',
+ fwd10:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10,12V22H8V14H6V12H10M18,14V20C18,21.11 17.11,22 16,22H14A2,2 0 0,1 12,20V14A2,2 0 0,1 14,12H16C17.11,12 18,12.9 18,14M14,14V20H16V14H14M11.5,3C14.15,3 16.55,4 18.4,5.6L21,3V10H14L16.62,7.38C15.23,6.22 13.46,5.5 11.5,5.5C7.96,5.5 4.95,7.81 3.9,11L1.53,10.22C2.92,6.03 6.85,3 11.5,3Z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/></svg>'};
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem("mx_prefs")||"{}")}catch(e){return{}}})();
 const savePrefs=()=>{try{localStorage.setItem("mx_prefs",JSON.stringify(prefs))}catch(e){}};
 const SOUND={off:"Normal",clear:"Clear voice",night:"Night mode (even volume)"};
@@ -3919,19 +3956,20 @@ function mountPlayer(src,alt,o){
     </div>
     <div class="mmid">
       <button class="mb mlock" id="vlk" data-vc="lock" aria-label="Lock controls">${IC.unlock}</button>
-      <div class="mctr"><button class="vbig" id="vpp" data-vc="pp" aria-label="Play or pause">${IC.pause}</button></div>
+      <div class="mctr"><button class="mb" data-vc="back10" aria-label="Back 10 seconds">${IC.back10}</button><button class="vbig" id="vpp" data-vc="pp" aria-label="Play or pause">${IC.pause}</button><button class="mb" data-vc="fwd10" aria-label="Forward 10 seconds">${IC.fwd10}</button></div>
     </div>
     <div class="mbot">
-      <div class="mseek vtr"><span id="vt1">0:00</span><div class="vsw"><input class="vs" id="vs" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="vtip" id="vtip" hidden></div></div><span id="vt2">0:00</span></div>
-      <div class="mrow">
+      <div class="mseek vtr"><div class="vsw"><input class="vs" id="vs" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="vtip" id="vtip" hidden></div></div></div>
+<div class="mrow">
         <button id="vpp2" data-vc="pp" aria-label="Play or pause (k)">${IC.pause}</button>
-        <button data-vc="back10" aria-label="Back 10 seconds">${IC.back10}</button><button data-vc="fwd10" aria-label="Forward 10 seconds">${IC.fwd10}</button>
-        <button id="vnx" data-vc="next" aria-label="Next episode" ${nextEpOf()?"":"hidden"}>${IC.next}</button>
+        <button id="vmt" data-vc="mute" aria-label="Sound on or off (m)">${IC.vol}</button>
+        <span class="vtm"><span id="vt1">0:00</span> / <span id="vt2">0:00</span></span>
         <b class="vfill"></b>
+        <b class="vbrk"></b>
+        <button id="vnx" data-vc="next" aria-label="Next episode" ${nextEpOf()?"":"hidden"}>${IC.next}</button>
         <button id="veps" data-vc="eps" ${tvs?"":"hidden"}>Episodes</button>
-        <button id="vcc" data-vc="m:cc" aria-label="Subtitles (c)">${IC.cc}</button>
-        <button data-vc="m:enh" aria-label="Audio and picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15v-3a7 7 0 0 1 14 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="2" fill="currentColor"/></svg></button>
-        <button id="vq" data-vc="m:quality" aria-label="Quality" title="Quality" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+        <button id="vcc" data-vc="m:cc" aria-label="Subtitles (c)">Subtitles</button>
+        <button id="vq" data-vc="m:quality" aria-label="Quality" title="Quality" disabled>Auto</button>
         <button data-vc="m:set" aria-label="Settings">${IC.gear}</button>
         <button data-vc="pip" aria-label="Miniplayer (i)">${IC.pip}</button>
         <button data-vc="fs" aria-label="Full screen (f)">${IC.fs}</button>
@@ -3980,7 +4018,7 @@ function mountPlayer(src,alt,o){
   const setPP=()=>{if(!P||!$("#vpp"))return;const pa=v.paused;vp.classList.toggle("pa",pa);$("#vpp").innerHTML=pa?IC.play:IC.pause;$("#vpp2").innerHTML=pa?IC.play:IC.pause};
   v.addEventListener("loadedmetadata",()=>{
     P.loaded=true;if(PT&&isFinite(v.duration))PT.dur[PT.cur]=v.duration;if(PT&&P.pend){v.currentTime=Math.min(P.pend,Math.max(0,v.duration-.1));P.pend=0}const long=tot()>=3600;$("#vt2").textContent=fmtT(tot(),long);
-    if(v.videoHeight)$("#vq").title=v.videoHeight+"P";
+    if(v.videoHeight)$("#vq").title=$("#vq").textContent=v.videoHeight+"P";
     if(!P.ac&&(P.sound!=="off"||P.boost>1))audioApply(false);
     if(!P.rp){P.rp=true;const sv=progGet(P.pid);if(sv&&sv.t>15&&(!tot()||sv.t<tot()-30)){P.resume=sv.t;if(window.cwAuto){window.cwAuto=false;P.seekTo(sv.t)}else ptoast(`You stopped at ${fmtT(sv.t,long)}. <button data-vc="rp">Replay?</button> <button data-vc="rpx" aria-label="Dismiss">${ic("x")}</button>`,12000,"rp")}}
   });
@@ -4649,7 +4687,7 @@ window.startWatch=()=>{
 };
 
 /* brightness + volume */
-const updVol=()=>{if(!P)return;const f=P.muted?0:P.vol,t=$("#vvl .mtr i"),i=$("#vvi");if(t)t.style.height=f*100+"%";if(i)i.innerHTML=f?IC.vol:IC.mute;const n=$("#vvn");if(n)n.textContent=Math.round(f*100)};
+const updVol=()=>{if(!P)return;const f=P.muted?0:P.vol,mt=$("#vmt");if(mt)mt.innerHTML=f?IC.vol:IC.mute;const t=$("#vvl .mtr i"),i=$("#vvi");if(t)t.style.height=f*100+"%";if(i)i.innerHTML=f?IC.vol:IC.mute;const n=$("#vvn");if(n)n.textContent=Math.round(f*100)};
 const setBri=(f,q)=>{if(!P)return;P.bri=f;const d=$("#vdim"),t=$("#vbri .mtr i");if(d)d.style.opacity=(1-f)*.8;if(t)t.style.height=f*100+"%";const n=$("#vbri .mv");if(n)n.textContent=Math.round(f*100);if(!q){prefs.bri=f;savePrefs()}};
 const setVol=f=>{if(!P)return;P.vol=f;P.muted=false;prefs.vol=f;savePrefs();volApply()};
 const _va=volApply;window.volApply=()=>{_va();updVol()};
@@ -4839,9 +4877,9 @@ addEventListener("pointermove",e=>{
  const dy=e.clientY-g.y,dx=e.clientX-g.x;
  if(!g.moved){if(Math.abs(dy)<10||Math.abs(dy)<Math.abs(dx)*.8)return;g.moved=true;p.dispatchEvent(new Event("pointercancel"))}
  const f=Math.max(0,Math.min(1,g.s-dy/(p.getBoundingClientRect().height*.55)));
- g.k==="b"?setBri(f):setVol(f);ptoast((g.k==="b"?"Brightness: ":"Volume: ")+Math.round(f*100)+"%",900,g.k==="b"?"bri":"vol");
+ g.k==="b"?setBri(f):setVol(f);clearTimeout(showVc.sl);p.classList.remove("sl-b","sl-v");p.classList.add("sl-"+g.k);
 });
-addEventListener("pointerup",()=>{if(g&&g.moved){swallow=true;setTimeout(()=>{swallow=false},400);setTimeout(()=>{const p=vp$();if(p)p.classList.remove("sl")},900)}g=null});
+addEventListener("pointerup",()=>{if(g&&g.moved){swallow=true;setTimeout(()=>{swallow=false},400);showVc.sl=setTimeout(()=>{const p=vp$();if(p)p.classList.remove("sl-b","sl-v")},900)}g=null});
 document.addEventListener("click",e=>{
  const p=e.target.closest&&e.target.closest("#vp");if(!p)return;
  if(e.target.closest(".mslide")){e.stopImmediatePropagation();return}
