@@ -1452,6 +1452,32 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 #vp .vbrk{display:block;order:-1;flex-basis:100%;height:0}
 }
 </style>
+<style>
+/* page under the player: phone upright and not in full screen */
+#detail .hdt{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+#detail .pga .nfs{flex:1;flex-direction:column;height:60px;gap:4px;font-size:.75rem;padding:0}
+#detail .pga [data-act=favorites]{flex:1}
+#detail .pgt{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:18px 0 12px}
+#detail .pgt button{background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);font-weight:700;padding:10px 0}
+#detail .pgt button.on{border-bottom-color:var(--ac)}
+#detail .epl{display:grid;gap:6px}
+#detail .epl button{display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left}
+#detail .epl button.on{background:var(--s)}
+#detail .epl .eth{flex:none;width:104px;height:60px;border-radius:8px;background:var(--s2);display:grid;place-items:center}
+#detail .epl b{display:block}#detail .epl small{opacity:.65}
+@media (orientation:portrait) and (max-width:899px){
+#detail.fsw:not(:fullscreen){display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;border:0;border-radius:0;font-weight:400;background:var(--bg)}
+#detail.fsw:not(:fullscreen)>.pl{position:relative;inset:auto;flex:none;width:100%;height:calc(260px + env(safe-area-inset-top,0px))}
+#detail.fsw:not(:fullscreen)>.in{display:block;flex:1;min-height:0;width:100%;overflow:auto}
+#detail.fsw:not(:fullscreen) .mti,#detail.fsw:not(:fullscreen) #vnx,#detail.fsw:not(:fullscreen) #veps,#detail.fsw:not(:fullscreen) .vbrk{display:none}
+#detail.fsw:not(:fullscreen) .mtop{justify-content:space-between;padding:8px}
+#detail.fsw:not(:fullscreen) #vp .mbot{padding-top:0;padding-bottom:4px}
+#detail.fsw:not(:fullscreen) #vp.on .msub{bottom:66px}
+#detail.fsw:not(:fullscreen) #vp .vmenu,#detail.fsw:not(:fullscreen) #vp .vep{position:fixed;bottom:0;max-height:62vh}
+#detail.fsw:not(:fullscreen) #vp .vscrim{position:fixed}
+}
+</style>
+
 
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com" crossorigin><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://archive.org" crossorigin><link rel="dns-prefetch" href="https://archive.org"><link rel="preconnect" href="https://miqxdcihveangntqucib.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -2298,7 +2324,7 @@ async function openM(id){
 }
 function drawEps(){
   const l=eps.filter(e=>e.season_number===season);
-  $("#eps").innerHTML=l.map(e=>`<button class="${ep&&ep.id===e.id?"on":""}${(progGet(e.id)||{}).done?" w":""}" data-act="ep" data-eid="${esc(e.id)}" title="${esc(e.title)}">${e.episode_number}</button>`).join("")||"<small>No episodes yet.</small>";
+  $("#eps").innerHTML=l.map(e=>`<button class="${ep&&ep.id===e.id?"on":""}" data-act="ep" data-eid="${esc(e.id)}"><span class="eth">${ic("play","f")}</span><span><b>${esc(e.title||"Episode "+e.episode_number)}</b><small>Episode ${esc(e.episode_number)}${(progGet(e.id)||{}).done?" \u00b7 Watched":""}</small></span></button>`).join("")||"<small>No episodes yet.</small>";
 }
 function similarTo(m){
   const g=new Set(m.genres||[]);
@@ -2642,15 +2668,27 @@ const durTag=n=>{n=Math.round(+n||0);const h=Math.floor(n/60),m=n%60;return h?`$
 const simCard=x=>`<button class="sc" data-id="${esc(x.id)}"><div class="th2" style="${bgOf(x)}"><span class="pi"><span>${ic("play","f")}</span></span>${x.duration_minutes?`<i class="du">${durTag(x.duration_minutes)}</i>`:""}</div><b>${esc(x.title)}</b><small>${esc([x.release_year,(x.genres||[])[0]].filter(Boolean).join(" • "))}${x.rating?` • ★ ${esc(x.rating)}`:""}</small></button>`;
 function goGenre(g){closeInfo();playerStop();$("#detail").hidden=true;$("#detail").className="";$("#detail").innerHTML="";exitW();document.body.style.overflow="";lib={type:"all",genre:g,sort:"recent",list:null};go("library")}
 function drawDetail(){
-  const m=cur,seasons=[...new Set(eps.map(e=>e.season_number))],long=(m.description||"").length>120;
+  const m=cur,seasons=[...new Set(eps.map(e=>e.season_number))],long=(m.description||"").length>120,ser=m.type==="series";
+  const sim=similarTo(m).slice(0,6).map(simCard).join("").replace(/ data-id=/g," data-sim=");
+  const cast=castHtml(parseCast(m.cast_list)).replace("<h2>Characters</h2>","<h2>Cast</h2>").replace(/ data-actor="[^"]*"/g,' tabindex="-1"').replace(/ aria-label="[^"]*see all their movies"/g,"");
   $("#detail").innerHTML=`<div class="pl" id="pl" style="${bgOf(m,1)}"><button class="bk" data-act="back" aria-label="Back">${ic("back")}</button><button class="pb" data-act="play" aria-label="Play">${ic("play","f")}</button></div>
   <div class="in"><div id="plink"></div><h1>${esc(m.title)}</h1>
-  <div class="mline">${m.rating?`<span class="rs">${ic("star","f")} ${esc(m.rating)}</span>`:""}${m.release_year?`<span>${esc(m.release_year)}</span>`:""}${m.duration_minutes?`<span>${fmtMin(m.duration_minutes)}</span>`:""}${(m.genres||[]).length?`<span class="gl" aria-label="Category">${m.genres.map(g=>`<button type="button" data-gn="${esc(g)}">${esc(g)}</button>`).join(", ")}</span>`:""}<span>${m.type==="series"?"Series":"Movie"}</span></div>
+  <div class="mline">${m.rating?`<span class="rs">${ic("star","f")} ${esc(m.rating)}</span>`:""}${m.release_year?`<span>${esc(m.release_year)}</span>`:""}${m.duration_minutes?`<span>${fmtMin(m.duration_minutes)}</span>`:""}${(m.genres||[]).length?`<span>${esc(m.genres.join(", "))}</span>`:""}<span>${ser?"Series":"Movie"}</span><span class="hdt">HD</span></div>
+  <div class="nfa acts pga"><button class="nfs" data-act="watchlist">${ic("plus")}<span>My List</span></button><button class="nfs" data-act="favorites">${ic("heart")}<span>Favorite</span></button><button class="nfs" data-act="share">${ic("share")}<span>Share</span></button></div>
   ${m.description?`<div class="desc"><p class="dtx${long?" cl":""}">${esc(m.description)}</p>${long?`<button class="more" data-act="more">more</button>`:""}</div>`:""}
-  ${m.type==="series"?`<h2>Episodes</h2>${seasons.length>1?`<select id="ssn" aria-label="Season">${seasons.map(s=>`<option value="${s}">Season ${s}</option>`).join("")}</select>`:""}<div class="eps" id="eps"></div>`:""}</div>`;
-  if(m.type==="series")drawEps();
+  ${cast}
+  <div class="pgt">${ser?`<button type="button" class="on" data-seg="eps">Episodes</button>`:""}<button type="button" class="${ser?"":"on"}" data-seg="sim">More like this</button></div>
+  ${ser?`<div data-pane="eps">${seasons.length>1?`<select id="ssn" aria-label="Season">${seasons.map(s=>`<option value="${s}">Season ${s}</option>`).join("")}</select>`:""}<div class="epl" id="eps"></div></div>`:""}
+  <div data-pane="sim"${ser?" hidden":""}><div class="sim">${sim}</div></div></div>`;
+  if(ser)drawEps();
   syncActs();
 }
+document.addEventListener("click",e=>{
+  const d=e.target.closest&&e.target.closest("#detail");if(!d)return;
+  const t=e.target.closest("[data-seg]");
+  if(t){d.querySelectorAll("[data-seg]").forEach(b=>b.classList.toggle("on",b===t));d.querySelectorAll("[data-pane]").forEach(x=>x.hidden=x.dataset.pane!==t.dataset.seg);return}
+  const c=e.target.closest("[data-sim]");if(c)openM(c.dataset.sim);
+});
 function syncActs(){["watchlist","favorites"].forEach(k=>{const b=document.querySelector(`.acts [data-act=${k}]`);if(b&&cur)b.classList.toggle("on",lists[k].has(cur.id))})}
 const isPlex=u=>{try{const x=new URL(u);return /(^|\.)plex\.(tv|direct)$/i.test(x.hostname)||/\/web\/index\.html/i.test(x.pathname)}catch(e){return false}};
 function jfParse(u){
@@ -2804,7 +2842,7 @@ document.addEventListener("click",e=>{
   else if(d.days!==undefined){days=+d.days;mv=null;render();anLoad()}
   else if(d.act){
     const a=d.act;
-    if(a==="more"){const t=document.querySelector(".dtx");if(t){const c=t.classList.toggle("cl");el.textContent=c?"more":"less"}}
+    if(a==="more"){const t=el.parentElement.querySelector(".dtx");if(t){const c=t.classList.toggle("cl");el.textContent=c?"more":"less"}}
     else if(a==="back")navBack(closeDetail,h=>h.det)
     else if(a==="iback")navBack(()=>{closeInfo();render()},h=>!!h.info)
     else if(a==="abck")navBack(()=>{view=actorFrom||"home";render();scrollTo(0,0)},h=>h.view==="actor"||h.view==="shelf")
