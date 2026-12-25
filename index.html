@@ -128,6 +128,13 @@ select{padding:8px 12px;border-radius:8px;border:1px solid var(--line);backgroun
 .role{background:var(--ac);color:var(--onac);border-radius:6px;padding:0 8px;font-size:.75rem;text-transform:uppercase}
 dialog{border:0;border-radius:16px;padding:0;width:min(400px,94vw);background:var(--s);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog.mxq{width:min(360px,calc(100vw - 40px));border-radius:22px;border:1px solid var(--line)}
+.mxq form{padding:22px 20px 18px;margin:0}
+.mxq h3{margin:0;font-size:1.2rem}.mxq p{margin:8px 0 0;color:var(--mute);line-height:1.5;overflow-wrap:anywhere}
+.mxq input{box-sizing:border-box;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--ink);font:inherit;font-size:16px}
+.mxq div{display:flex;gap:10px;margin-top:20px}
+.mxq button{flex:1;padding:13px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--s2);color:var(--ink)}
+.mxq .yes{border:0;background:var(--ac);color:var(--onac)}.mxq .yes.red{background:#e5484d;color:#fff}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;border:0;background:none;padding:14px;font-weight:600;color:var(--mute)}
 .tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ac)}
@@ -1871,6 +1878,23 @@ const openExt=u=>{const h=safeUrl(u);if(h)window.open(h,"_blank","noopener,noref
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const socialHtml=()=>"";
 const QUIET=/^(Loading from|Signed in|Signed out|Account created|Saved|Title added|Deleted|Removed from|Added to|My List:|Favorites:|Profile saved|Password updated)/;
+/* app-styled replacements for the browser's confirm() and prompt() */
+function mxDialog(title,msg,ok,danger,value){
+ return new Promise(done=>{
+  const d=document.createElement("dialog"),input=value!==null;d.className="mxq";
+  d.innerHTML='<form method="dialog"><h3></h3><p></p>'+(input?'<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false">':'')+'<div><button type="button" class="no">Cancel</button><button class="yes"></button></div></form>';
+  d.querySelector("h3").textContent=title;const p=d.querySelector("p");p.textContent=msg||"";p.hidden=!msg;
+  const i=d.querySelector("input"),y=d.querySelector(".yes");y.textContent=ok||"OK";if(danger)y.classList.add("red");if(i){i.value=value;i.setAttribute("aria-label",title)}
+  let out=input?null:false;
+  d.querySelector("form").addEventListener("submit",()=>{out=input?i.value:true});
+  d.querySelector(".no").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{e.stopPropagation();if(e.target===d)d.close()});
+  d.addEventListener("close",()=>{d.remove();done(out)});
+  (document.fullscreenElement||document.body).appendChild(d);d.showModal();(i||d.querySelector(".no")).focus();
+ });
+}
+const mxAsk=(title,msg,ok,danger)=>mxDialog(title,msg,ok,danger,null);
+const mxPrompt=(title,msg,value,ok)=>mxDialog(title,msg,ok,false,value||"");
 const toast=t=>{if(QUIET.test(String(t)))return;const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2200)};
 
 /* Demo titles, shown only when the movies table is empty or unreachable */
@@ -2815,7 +2839,7 @@ async function toggle(kind,btn){
 
 /* ---- events ---- */
 document.addEventListener("change",e=>{const x=e.target.closest&&e.target.closest("[data-lsel]");if(!x)return;lib[x.dataset.lsel]=x.value;render()});
-document.addEventListener("click",e=>{
+document.addEventListener("click",async e=>{
   const hw=e.target.closest(".hero .btn");if(hw){const dd=$("#detail");dd.hidden=false;dd.className="fsw";dd.innerHTML='<div class="pl" id="pl"><div class="mld"><span class="sp"></span></div></div>';document.body.style.overflow="hidden";if(prefs.fsm!==false)enterFs(dd);openM(hw.closest(".hero").dataset.id);return}
   const el=e.target.closest("button,[data-id]");if(!el)return;
   const d=el.dataset;
@@ -2867,7 +2891,7 @@ document.addEventListener("click",e=>{
     else if(a==="saveprof")saveProf(el);
     else if(a==="authClose")$("#authDlg").close();
     else if(a==="signout"&&sb)sb.auth.signOut().then(()=>toast("Signed out"));
-    else if(a==="signoutall"&&sb){if(confirm("Sign out of every phone and computer where you are signed in?"))sb.auth.signOut({scope:"global"}).then(()=>toast("Signed out everywhere"))}
+    else if(a==="signoutall"&&sb){if(await mxAsk("Sign out of every device?","You will be signed out of every phone and computer where you are signed in.","Sign out all",true))sb.auth.signOut({scope:"global"}).then(()=>toast("Signed out everywhere"))}
     else if(a==="chpw"){otpCode="";setMode("reset");$("#authDlg").showModal()}
     else if(a==="settings"){go("settings")}
     else if(a==="dash"){dtab="titles";mvId=null;go("dash");dashLoad()}
@@ -2880,8 +2904,8 @@ document.addEventListener("click",e=>{
     else if(a==="sbl")openBv("subs");
     else if(a==="jfs")openJf();
     else if(a==="share")shareTitle(cur);
-    else if(a==="rcode"){if(confirm("Create a new recovery code? Your old code will stop working."))showRecovery(null,false)}
-    else if(a==="uresetpw"){const pw=prompt("Type a new temporary password (at least 8 characters). Tell the user to change it after signing in.");if(pw)sb.rpc("admin_set_password",{p_user:el.dataset.uid,p_new:pw}).then(r=>toast(r.error?(r.error.message||"Could not reset"):"Password reset"))}
+    else if(a==="rcode"){if(await mxAsk("New recovery code?","Your old code will stop working.","Create code"))showRecovery(null,false)}
+    else if(a==="uresetpw"){const pw=await mxPrompt("New temporary password","At least 8 characters. Tell the user to change it after signing in.","","Set password");if(pw)sb.rpc("admin_set_password",{p_user:el.dataset.uid,p_new:pw}).then(r=>toast(r.error?(r.error.message||"Could not reset"):"Password reset"))}
     else if(a==="dbmore")dbLoad(true);
     else if(a==="dbkey"){dbKeyShow()}
     else if(a==="dbimp"){const it=dbS.items[+d.i];if(it){busy(el,true);dbRun([it]).finally(()=>busy(el,false))}}
@@ -3619,7 +3643,7 @@ async function toggleFeat(id,btn){
 }
 async function delMovie(id,btn){
   const m=dm.find(x=>String(x.id)===id);
-  if(!m||!confirm(`Delete "${m.title}"? Its episodes are deleted too.`))return;
+  if(!m||!await mxAsk(`Delete "${m.title}"?`,"Its episodes are deleted too.","Delete",true))return;
   busy(btn,true);let r;
   try{r=await sb.from("movies").delete().eq("id",id)}catch(e){r={error:e}}
   if(r.error){busy(btn,false);return toast(r.error.message)}
@@ -3740,7 +3764,7 @@ $("#fMagGo").addEventListener("click",async()=>{
   $("#fMagGo").disabled=true;mxMsg("Starting…");
   try{const {job}=await mxFetch("/api/jobs",{method:"POST",body:JSON.stringify({magnet:m,title:($("#fTitle")&&$("#fTitle").value)||""})});$("#fMagGo").disabled=false;job.state==="ready"?mxDone(job):mxTrack(job.id)}
   catch(e){$("#fMagGo").disabled=false;mxMsg(e.message,true)}});
-$("#fMagSet").addEventListener("click",()=>{const cur=mxBase(),v=prompt("Stream server address (for example https://stream.example.com):",cur);if(v===null)return;
+$("#fMagSet").addEventListener("click",async()=>{const cur=mxBase(),v=await mxPrompt("Stream server address","For example https://stream.example.com",cur,"Save");if(v===null)return;
   const t=v.trim().replace(/\/+$/,"");if(t&&!/^https?:\/\/[^\s/]+$/i.test(t))return mxMsg("That doesn't look like a web address.",true);tmLS.set("mx_stream_api",t);mxMsg(t?"Stream server saved.":"Stream server cleared.")});
 $("#fDlg").addEventListener("close",()=>{clearInterval(mxTimer);mxTimer=null});
 {const nc=$("#ncard");nc.addEventListener("click",()=>go("me"));nc.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go("me")}})}
@@ -4502,7 +4526,7 @@ async function shareTitle(m){
     if(navigator.share){await navigator.share({title:m.title,text,url});return}
   }catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);toast("Link copied")}
-  catch(e){window.prompt("Copy this link",url)}
+  catch(e){mxPrompt("Copy this link","",url,"Done")}
 }
 /* ---- Back: the phone/browser back button works exactly like the in-app back arrows ---- */
 const NAV={i:0,restoring:false,info:null};
@@ -5027,11 +5051,11 @@ function cwPlay(mid,eid){
   dd.innerHTML='<div class="pl" id="pl"><div class="mld"><span class="sp"></span></div></div>';
   document.body.style.overflow="hidden";if(prefs.fsm!==false)enterFs(dd);openM(mid);
 }
-document.addEventListener("click",e=>{
+document.addEventListener("click",async e=>{
   const x=e.target.closest("[data-cwx]");
   if(x){e.preventDefault();e.stopPropagation();try{localStorage.removeItem("mxp:"+x.dataset.cwx)}catch(err){}render();return}
   if(e.target.closest("[data-cwclr]")){
-    if(!confirm("Clear your Continue Watching history on this device?"))return;
+    if(!await mxAsk("Clear history?","Your Continue Watching list on this device will be emptied.","Clear",true))return;
     try{Object.keys(localStorage).filter(k=>k.slice(0,4)==="mxp:").forEach(k=>localStorage.removeItem(k))}catch(err){}
     render();return;
   }
@@ -5197,7 +5221,7 @@ document.addEventListener("click",async e=>{
   if(act==="new")adForm(null);
   else if(act==="edit"&&a)adForm(a);
   else if(act==="toggle"&&a){const r=await sb.from("ads").update({is_active:!a.is_active}).eq("id",a.id);if(r.error)return toast(r.error.message||"Could not change");await adLoadAll();AD.loaded=0;adLoad(true);render()}
-  else if(act==="del"&&a){if(!confirm(`Delete the ad "${a.name}"?`))return;const r=await sb.from("ads").delete().eq("id",a.id);if(r.error)return toast(r.error.message||"Could not delete");await adLoadAll();AD.loaded=0;adLoad(true);render();toast("Ad deleted")}
+  else if(act==="del"&&a){if(!await mxAsk("Delete this ad?",a.name,"Delete",true))return;const r=await sb.from("ads").delete().eq("id",a.id);if(r.error)return toast(r.error.message||"Could not delete");await adLoadAll();AD.loaded=0;adLoad(true);render();toast("Ad deleted")}
 });
 document.addEventListener("change",e=>{if(e.target.id==="adPrev"){try{localStorage.setItem("mx_adpreview",e.target.checked?"1":"0")}catch(err){}}});
 
@@ -5298,7 +5322,7 @@ document.addEventListener("click",async e=>{
   if(act==="new")hlForm(null);
   else if(act==="edit"&&h)hlForm(h);
   else if(act==="toggle"&&h){const r=await sb.from("highlights").update({is_published:!h.is_published}).eq("id",h.id);if(r.error)return toast(r.error.message||"Could not change");await hlLoadAll();HL.loaded=false;hlLoad();render()}
-  else if(act==="del"&&h){if(!confirm(`Delete "${hlName(h)}"?`))return;const r=await sb.from("highlights").delete().eq("id",h.id);if(r.error)return toast(r.error.message||"Could not delete");await hlLoadAll();HL.loaded=false;hlLoad();render();toast("Highlight deleted")}
+  else if(act==="del"&&h){if(!await mxAsk("Delete this?",hlName(h),"Delete",true))return;const r=await sb.from("highlights").delete().eq("id",h.id);if(r.error)return toast(r.error.message||"Could not delete");await hlLoadAll();HL.loaded=false;hlLoad();render();toast("Highlight deleted")}
 });
 document.addEventListener("input",e=>{if(e.target.id!=="hlq")return;HL.q=e.target.value;const g=$("#hlgrid");if(g)g.innerHTML=hlGridHtml()});
 
@@ -5578,7 +5602,7 @@ $("#jfList").addEventListener("click",async e=>{
   const t=e.target.closest("[data-jft]"),ed=e.target.closest("[data-jfe]"),d=e.target.closest("[data-jfd]");
   if(t){busy(t,true);jfMsg("Testing…");try{const r=await jfCall({action:"test",server:t.dataset.jft});jfMsg(`Connected to ${r.name||"the server"}${r.version?" ("+r.version+")":""}.`)}catch(err){jfMsg(err.message||"Could not connect.",true)}busy(t,false)}
   else if(ed){const x=jfServers.find(v=>v.id===ed.dataset.jfe);if(x){jfForm(x);jfMsg("");$("#jfName").focus()}}
-  else if(d){const x=jfServers.find(v=>v.id===d.dataset.jfd);if(!x||!confirm(`Remove the server "${x.name}"? Videos that use it will stop playing.`))return;const r=await sb.rpc("jellyfin_delete",{p_id:x.id});if(r.error)return jfMsg(r.error.message||"Could not remove it.",true);await jfLoad();jfMsg("Server removed.")}
+  else if(d){const x=jfServers.find(v=>v.id===d.dataset.jfd);if(!x||!await mxAsk(`Remove "${x.name}"?`,"Videos that use this server will stop playing.","Remove",true))return;const r=await sb.rpc("jellyfin_delete",{p_id:x.id});if(r.error)return jfMsg(r.error.message||"Could not remove it.",true);await jfLoad();jfMsg("Server removed.")}
 });
 </script>
 <script>
