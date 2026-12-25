@@ -128,9 +128,9 @@ select{padding:8px 12px;border-radius:8px;border:1px solid var(--line);backgroun
 .role{background:var(--ac);color:var(--onac);border-radius:6px;padding:0 8px;font-size:.75rem;text-transform:uppercase}
 dialog{border:0;border-radius:16px;padding:0;width:min(400px,94vw);background:var(--s);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-/* behave like an app: a tap or long press does not select words (typing boxes and codes still can) */
+/* behave like an app: a tap or long press does not select words (only typing boxes can) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-input,textarea,[contenteditable="true"],code,pre,#rcDlg,#rcDlg *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 dialog.mxq{width:min(360px,calc(100vw - 40px));border-radius:22px;border:1px solid var(--line)}
 .mxq form{padding:22px 20px 18px;margin:0}
 .mxq h3{margin:0;font-size:1.2rem}.mxq p{margin:8px 0 0;color:var(--mute);line-height:1.5;overflow-wrap:anywhere}
@@ -1901,6 +1901,8 @@ function mxDialog(title,msg,ok,danger,value){
 }
 const mxAsk=(title,msg,ok,danger)=>mxDialog(title,msg,ok,danger,null);
 const mxPrompt=(title,msg,value,ok)=>mxDialog(title,msg,ok,false,value||"");
+/* no copying, long-press menu or dragging outside typing boxes */
+["copy","cut","contextmenu","dragstart"].forEach(n=>document.addEventListener(n,e=>{const t=e.target,el=t&&t.nodeType===1?t:t&&t.parentElement;if(!(el&&el.closest('input,textarea,[contenteditable="true"]')))e.preventDefault()},true));
 const toast=t=>{if(QUIET.test(String(t)))return;const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2200)};
 
 /* Demo titles, shown only when the movies table is empty or unreachable */
@@ -4365,7 +4367,7 @@ async function showRecovery(code,fresh){
   $("#rcNote").textContent=fresh?"Your account is ready. Save this recovery code somewhere safe. It is the only way to reset your password if you forget it. It is shown once.":"Save this new recovery code somewhere safe. Any older code no longer works. It is shown once.";
   const d=$("#rcDlg");if(!d.open)d.showModal();
 }
-$("#rcCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#rcCode").textContent);toast("Code copied")}catch(e){toast("Select the code and copy it")}});
+$("#rcCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#rcCode").textContent);toast("Code copied")}catch(e){toast("Could not copy. Use Save as file.")}});
 $("#rcSave").addEventListener("click",()=>{const b=new Blob(["movies.net recovery code\n\n"+$("#rcCode").textContent+"\n\nKeep this file private. Use the code with your email to reset your password.\n"],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="recovery-code.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
 $("#rcDone").addEventListener("click",()=>{$("#rcCode").textContent="";$("#rcDlg").close()});
 $("#rcDlg").addEventListener("cancel",e=>e.preventDefault());
