@@ -663,6 +663,22 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(env(sa
 .cwb small{color:var(--mute);font-size:.78rem}
 .cwx,.cwx2{background:rgba(0,0,0,.55);border:0;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;padding:0}
 .cwx{position:absolute;top:6px;right:6px}.cwx .i,.cwx2 .i{width:13px;height:13px}
+/* tidy profile layout */
+.mh.mhc{flex-direction:column;text-align:center;gap:6px;margin:22px 0 18px}
+.mh.mhc .av{width:84px;height:84px;font-size:1.8rem;margin-bottom:6px;border-radius:50%;display:grid;place-items:center}
+.mh.mhc .av svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2}
+.mh.mhc>b{font-size:1.35rem}.mh.mhc>small{color:var(--mute);max-width:280px;overflow-wrap:anywhere}
+.mh.mhc .mso{width:auto;margin:10px 0 0;padding:12px 30px;border-radius:99px}
+.mst{gap:10px;background:none;border-radius:0;overflow:visible}
+.mst button{background:var(--s);border-radius:16px}.mst button+button{border-left:0}
+.mst .i{width:20px;height:20px;color:var(--ac);margin-bottom:2px}
+.mshd{display:flex;align-items:center;justify-content:space-between}
+.mall{background:none;border:0;color:var(--ac);font-weight:700;margin-top:12px;padding:8px 4px}
+.mapp{border-top:1px solid var(--line)}.mapp summary{list-style:none;cursor:pointer;box-sizing:border-box}.mapp summary::-webkit-details-marker{display:none}
+.mapp[open] summary .rc{transform:rotate(90deg)}
+.mapp .gah{display:none}.mapp .gapl{display:grid!important;gap:8px;padding-bottom:8px}
+.mso.msq{background:none;border:1px solid var(--line);color:var(--mute)}
+@media (min-width:860px){main>.mshd,main>.cwr,main>.mnote{max-width:760px;margin-left:auto;margin-right:auto}}
 .mso{display:block;width:100%;margin:22px 0 10px;padding:15px;border:0;border-radius:14px;background:var(--ac);color:var(--onac);font-weight:700;font-size:1.02rem}
 .cwl2{display:grid;gap:10px}
 .cwrow{display:flex;align-items:center;gap:10px;background:var(--s);border-radius:14px;padding:8px}
@@ -2222,7 +2238,7 @@ function setTheme(t){t=t==="light"?"light":"dark";document.documentElement.datas
 const secPart=()=>user?`<section class="cd th"><div class="pg"><h3 class="ch"><span class="ci">${ic("shield")}</span>Security</h3><button type="button" class="mso" data-act="chpw">Change password</button><button type="button" class="mso" data-act="signoutall">Sign out of all devices</button></div></section>`:"";
 const settingsV=()=>`<div class="dsh"><button class="chip" data-v="me">${ic("back")} Back</button><h2>Settings</h2>${prefsHtml()}${secPart()}</div>`;
 /* ---- Profile page: Continue Watching, content, preferences ---- */
-Object.assign(ICONS,{help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5"/><path d="M12 17h.01"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/>'});
+Object.assign(ICONS,{gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',download:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5"/><path d="M12 17h.01"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/>'});
 function cwList(){
   const out=[];
   try{
@@ -2244,17 +2260,16 @@ const cwLeft=x=>{const mins=Math.max(1,Math.ceil((x.d-x.t)/60));return fmtMin(mi
 const cwThumb=x=>{const u=x.m.backdrop_url||x.m.poster_url,cu=u?cssUrl(u):"";return cu?`background-image:url('${esc(cu)}')`:`background-image:${grad(x.m)}`};
 const cwCard=x=>`<div class="cw"><button type="button" class="cwb" data-cw="${esc(x.m.id)}|${esc(x.eid||"")}" aria-label="Resume ${esc(x.m.title)}"><div class="cwt" style="${cwThumb(x)}"><span class="cwl">${x.m.type==="series"&&x.s!=null?`S${esc(x.s)}:E${esc(x.n)}`:"Movie"}</span><span class="cwpl">${ic("play","f")}</span><i class="cwp"><b style="width:${Math.min(100,Math.round(x.t/x.d*100))}%"></b></i></div><b class="cwn">${esc(x.m.title)}</b><small>${esc(cwLeft(x))}</small></button><button type="button" class="cwx" data-cwx="${esc(x.key)}" aria-label="Remove from history">${ic("x")}</button></div>`;
 function meV(){
-  const cw=cwList();
-  const head=user
-   ?`<div class="mh"><div class="av">${esc((pname||user.email)[0].toUpperCase())}</div><div class="mhn"><b>${esc(pname||user.email.split("@")[0])}</b><small>${esc(user.email)}</small></div></div>`
-   :`<div class="mh"><div class="av">?</div><div class="mhn"><b>Guest</b><small>Sign in to keep your list and favorites on every device.</small></div></div>`;
-  const stats=`<div class="mst"><button type="button" data-v="history"><b>${cw.length}</b><small>In progress</small></button><button type="button" data-act="mylist"><b>${lists.watchlist.size}</b><small>My List</small></button><button type="button" data-act="myfav"><b>${lists.favorites.size}</b><small>Favorites</small></button></div>`;
-  const hist=`<h3 class="msec">Watch History</h3><div class="mcard"><button type="button" class="mch" data-v="history"><span class="rl">${ic("clock")}Continue Watching</span><span>${ic("chevron")}</span></button>${cw.length?`<div class="cwr">${cw.slice(0,10).map(cwCard).join("")}</div>`:`<p class="mnote">Nothing in progress. Start a movie or series and it will appear here so you can pick up where you stopped.</p>`}</div>`;
-  const rowb=(act,icn,t,c)=>`<button type="button" class="mrw" data-act="${act}"><span class="rl">${ic(icn)}${t}</span><span class="rc">${c!=null?c:""}${ic("chevron")}</span></button>`;
-  const content=`<h3 class="msec">Content</h3><div class="mcard">${user?rowb("mylist","mark","My List",lists.watchlist.size)+rowb("myfav","heart","Favorites",lists.favorites.size):""}${user&&isStaff()?rowb("dash","dash","Dashboard"):""}${!user?rowb("signin","users","Sign in or sign up"):""}</div>`;
-  const prefs2=`<h3 class="msec">Preferences</h3><div class="mcard">${user?`<button type="button" class="mrw" data-act="rcode"><span class="rl">${ic("help")}Recovery code</span><span class="rc">${ic("chevron")}</span></button>`:""}${rowb("settings","gear","Settings")}<button type="button" class="mrw" data-v="help"><span class="rl">${ic("help")}Help</span><span class="rc">${ic("chevron")}</span></button></div>`;
-  const foot=user?`<button type="button" class="mso" data-act="signout">Sign out</button>`:`<button type="button" class="mso" data-act="signin">Sign in or sign up</button>`;
-  return head+(user?profPrompt():"")+stats+hist+content+prefs2+(window.getAppHtml?getAppHtml():"")+foot;
+ const cw=cwList(),name=user?(pname||user.email.split("@")[0]):"Guest";
+ const head=`<div class="mh mhc"><div class="av">${user?esc(initials()):ME_SVG}</div><b>${esc(name)}</b><small>${user?esc(user.email):"Sign in to keep your list and favorites on every device."}</small>${user?"":`<button type="button" class="mso" data-act="signin">Sign in or sign up</button>`}</div>`;
+ const tile=(attr,icn,n,t)=>`<button type="button" ${attr}>${ic(icn)}<b>${n}</b><small>${t}</small></button>`;
+ const stats=`<div class="mst">${tile('data-v="history"',"clock",cw.length,"In progress")}${tile('data-act="mylist"',"mark",lists.watchlist.size,"My List")}${tile('data-act="myfav"',"heart",lists.favorites.size,"Favorites")}</div>`;
+ const hist=`<div class="mshd"><h3 class="msec">Continue Watching</h3>${cw.length?`<button type="button" class="mall" data-v="history">See all</button>`:""}</div>${cw.length?`<div class="cwr">${cw.slice(0,10).map(cwCard).join("")}</div>`:`<p class="mnote">Nothing in progress. Start a movie or series and it will appear here.</p>`}`;
+ const row=(attr,icn,t)=>`<button type="button" class="mrw" ${attr}><span class="rl">${ic(icn)}${t}</span><span class="rc">${ic("chevron")}</span></button>`;
+ const app=window.getAppHtml?getAppHtml():"";
+ const menu=`<h3 class="msec">Account and app</h3><div class="mcard">${user&&isStaff()?row('data-act="dash"',"dash","Dashboard"):""}${row('data-act="settings"',"gear","Settings")}${user?row('data-act="rcode"',"lock","Recovery code"):""}${row('data-v="help"',"help","Help")}${app?`<details class="mapp"><summary class="mrw"><span class="rl">${ic("download")}Get the app</span><span class="rc">${ic("chevron")}</span></summary>${app}</details>`:""}</div>`;
+ const foot=user?`<button type="button" class="mso msq" data-act="signout">Sign out</button>`:"";
+ return head+(user?profPrompt():"")+stats+hist+menu+foot;
 }
 function historyV(){
   const cw=cwList();
