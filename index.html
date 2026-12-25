@@ -439,6 +439,9 @@ dialog{max-height:92vh;overflow:auto}
 .chip.busy::after,.acts button.busy::after,.lk.busy::after,.rb.busy::after{border-color:color-mix(in srgb,var(--ink) 25%,transparent);border-top-color:var(--ink)}
 @keyframes mxspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.busy::after{animation-duration:1.8s}}
+.aor{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.85rem}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
+.adc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:12px;border:0;border-radius:12px;background:#5865f2;color:#fff;font:inherit;font-weight:700;cursor:pointer}.adc svg{width:22px;height:22px;fill:currentColor;stroke:none}.adc:disabled{opacity:.6}
+.aor[hidden],.adc[hidden]{display:none}
 .abk{justify-self:center;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);font-weight:600;font-size:.95rem;padding:8px 14px;border-radius:999px}.abk .i{width:18px;height:18px}.abk:hover{color:var(--ink)}
 /* ===== fit-to-screen fixes: upload form, episodes form, dashboard bars ===== */
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -1649,6 +1652,8 @@ try{
   <div class="tabs" id="aTabs"><button id="tabIn" aria-selected="true">Sign in</button><button id="tabUp" aria-selected="false">Sign up</button></div>
   <h3 id="aHead" hidden>Set a new password</h3>
   <form id="authForm" novalidate>
+    <button type="button" class="adc" id="aDiscord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,24L16.75,19L17.38,21H4.5A2.5,2.5 0 0,1 2,18.5V3.5A2.5,2.5 0 0,1 4.5,1H19.5A2.5,2.5 0 0,1 22,3.5V24M12,6.8C9.32,6.8 7.44,7.95 7.44,7.95C8.47,7.03 10.27,6.5 10.27,6.5L10.1,6.33C8.41,6.36 6.88,7.53 6.88,7.53C5.16,11.12 5.27,14.22 5.27,14.22C6.67,16.03 8.75,15.9 8.75,15.9L9.46,15C8.21,14.73 7.42,13.62 7.42,13.62C7.42,13.62 9.3,14.9 12,14.9C14.7,14.9 16.58,13.62 16.58,13.62C16.58,13.62 15.79,14.73 14.54,15L15.25,15.9C15.25,15.9 17.33,16.03 18.73,14.22C18.73,14.22 18.84,11.12 17.12,7.53C17.12,7.53 15.59,6.36 13.9,6.33L13.73,6.5C13.73,6.5 15.53,7.03 16.56,7.95C16.56,7.95 14.68,6.8 12,6.8M9.93,10.59C10.58,10.59 11.11,11.16 11.1,11.86C11.1,12.55 10.58,13.13 9.93,13.13C9.29,13.13 8.77,12.55 8.77,11.86C8.77,11.16 9.28,10.59 9.93,10.59M14.1,10.59C14.75,10.59 15.27,11.16 15.27,11.86C15.27,12.55 14.75,13.13 14.1,13.13C13.46,13.13 12.94,12.55 12.94,11.86C12.94,11.16 13.45,10.59 14.1,10.59Z"/></svg>Continue with Discord</button>
+    <div class="aor" id="aOr">or</div>
     <label id="nameRow" hidden>Full name<input id="aName" autocomplete="name" placeholder="Your name"></label>
     <label id="eRow">Email<input id="aEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
     <div id="oRow" hidden><div style="margin:4px 0 8px">Tap the number we emailed you</div><div id="aNums" style="display:flex;gap:10px"></div></div>
@@ -4388,6 +4393,7 @@ function setMode(m){mode=m;
   $("#nameRow").hidden=m!=="up";$("#cRow").hidden=$("#yRow").hidden=$("#aNote").hidden=m!=="up";
   $("#eRow").hidden=m==="reset"||(m==="otp"&&otpStep===2);$("#pRow").hidden=m==="in"||m==="otp";$("#aForgot").hidden=m!=="in";
   $("#aCountry").required=$("#aYear").required=m==="up";$("#aEmail").required=m!=="reset";$("#aPass2").required=m!=="in"&&m!=="otp";
+  $("#aOr").hidden=$("#aDiscord").hidden=!(m==="in"||m==="up");
   $("#aPass").autocomplete=m==="in"?"current-password":"new-password";
   $("#aSubmit").textContent={in:"Sign in",up:"Sign up",reset:"Update password",rec:"Reset password",otp:otpStep===2?"Send a new number":"Send number"}[m];$("#aCode").required=m==="rec";msg("")}
 function msg(t,err){const e=$("#aMsg");e.textContent=t;e.className="msg"+(err?" err":"")}
@@ -4403,6 +4409,9 @@ const friendly=err=>{const m=String(err&&err.message||"").toLowerCase();
   if(m.includes("different from the old"))return"Please choose a different password from the old one.";
   return(err&&err.message)||"Something went wrong."};
 function authOpen(){if(!sb)return toast("Sign-in is unavailable offline");setMode("in");$("#authDlg").showModal()}
+$("#aDiscord").onclick=async e=>{const b=e.currentTarget;b.disabled=true;msg("");
+  try{const {error}=await sb.auth.signInWithOAuth({provider:"discord",options:{redirectTo:REDIR}});if(error)throw error}
+  catch(err){msg(friendly(err),true);b.disabled=false}};
 $("#tabIn").onclick=()=>setMode("in");$("#tabUp").onclick=()=>setMode("up");
 $("#aEye").onclick=()=>{const h=$("#aPass").type==="password";$("#aPass").type=$("#aPass2").type=h?"text":"password";$("#aEye").setAttribute("aria-label",h?"Hide password":"Show password")};
 $("#aForgot").onclick=()=>{const e=$("#aEmail").value;otpStep=1;setMode("otp");$("#aEmail").value=e;msg("Enter your email and we will email you a number.");};
