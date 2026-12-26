@@ -1484,9 +1484,12 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
   .nbar{position:absolute;z-index:4;top:max(12px,env(safe-area-inset-top));left:20px;right:20px;display:flex;align-items:center;justify-content:space-between}
   .nlogo{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}.nlogo i{font-style:normal;color:var(--ac)}
   .nfind{width:40px;height:40px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;filter:drop-shadow(0 1px 5px rgba(0,0,0,.7))}.nfind .i{width:26px;height:26px}
-  .hz .hr,.hz .hero{height:500px;min-height:500px;aspect-ratio:auto;max-height:none}
+  /* wide banner pictures show from edge to edge: a 16:9 picture on top, the words under it */
+  #topbg{display:none}
+  .hz .hr,.hz .hero{height:calc(56.25vw + 170px);min-height:0;aspect-ratio:auto;max-height:none}
+  .hz .hero::after{bottom:auto;height:56.25vw}
   .hz .hero{align-items:flex-end}
-  .hz .hero::before{background:linear-gradient(0deg,var(--bg) 0,color-mix(in srgb,var(--bg) 40%,rgba(0,0,0,.8)) 24%,rgba(0,0,0,0) 58%,rgba(0,0,0,.4) 100%)}
+  .hz .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 62px,rgba(0,0,0,0) calc(56.25vw - 70px),var(--bg) 56.25vw)}
   .hz .hs{width:100%;max-width:none;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 20px 14px;gap:10px}
   .hz .hs h1{font-size:2rem;line-height:1.12;letter-spacing:-.02em}
   .hz .hs .hm{font-size:.86rem;font-weight:500;color:rgba(255,255,255,.85)}
