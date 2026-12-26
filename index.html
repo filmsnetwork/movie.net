@@ -1554,21 +1554,22 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 .sbk{width:40px;height:44px;flex:none;border:0;background:none;color:var(--ink);display:grid;place-items:center;padding:0;margin-left:-8px}.sbk .i{width:24px;height:24px}
 .sb .srb{flex:1;min-width:0;display:flex;align-items:center;height:48px;background:var(--s);border:1px solid var(--line);border-radius:10px;padding-left:12px}
 .sb .srb:focus-within{border-color:var(--ac)}
-.srb>svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.srb>svg{width:22px;height:22px;flex:none;color:var(--mute)}
 .sb .srb input{flex:1;min-width:0;height:100%;border:0;background:none;border-radius:0;padding:0 8px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
 .srb input::-webkit-search-cancel-button{display:none}
 .sbx{width:34px;height:40px;flex:none;border:0;background:none;color:var(--mute);display:grid;place-items:center;padding:0}
 .srb input:placeholder-shown+.sbx{display:none}
-.sbx svg,.rx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sb.srw svg.mi,#res svg.mi{fill:currentColor;stroke:none;flex:none}
+.sbk svg{width:24px;height:24px}.sbx svg{width:19px;height:19px}
 .sgo{flex:none;border:0;background:none;color:var(--acx);font-weight:800;font-size:.95rem;padding:0 14px;height:100%;cursor:pointer}
 .rcn{display:flex;align-items:center;gap:10px;margin-top:12px}
 .rcn>div{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.rcn>div::-webkit-scrollbar{display:none}
 .rcn span{flex:none;display:flex;align-items:center;background:var(--s);border-radius:8px}
 .rcn span button{border:0;background:none;color:var(--ink);font:inherit;font-size:.83rem;padding:8px 2px 8px 11px;cursor:pointer}
-.rcn span .rx{color:var(--mute);padding:8px 8px}.rx svg{width:13px;height:13px}
+.rcn span .rx{color:var(--mute);padding:8px 8px}.rx svg{width:15px;height:15px}.rcn span button:not(.rx){display:flex;align-items:center;gap:6px}.rcn button:not(.rx) svg{width:15px;height:15px;color:var(--mute)}
 .shall{flex:none;border:0;background:none;color:var(--acx);font-weight:700;font-size:.8rem;padding:8px 0;cursor:pointer}
 .rkt{display:flex;align-items:flex-end;gap:28px;margin-top:14px;border-bottom:1px solid var(--line)}
-.rkt>svg{width:24px;height:24px;flex:none;fill:var(--ac);margin:0 -18px 11px 0}
+.rkt>svg{width:24px;height:24px;color:var(--ac);margin:0 -18px 11px 0}
 .rkt button{border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:inherit;font-size:1.05rem;padding:10px 0;cursor:pointer}
 .rkt button[aria-selected=true]{color:var(--ink);font-weight:800;border-bottom-color:var(--ac)}
 .mrl{display:grid;gap:14px;margin-top:14px}
@@ -1576,12 +1577,11 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 .mr{display:flex;align-items:center;gap:14px;min-width:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer}
 .mrp{position:relative;flex:0 0 78px;width:78px}
 .mrp>:first-child{display:block;width:100%;aspect-ratio:2/3;border-radius:8px}
-.rk{position:absolute;top:0;left:0;min-width:24px;height:24px;display:grid;place-items:center;border-radius:8px 0 8px 0;background:rgba(0,0,0,.65);color:#fff;font-size:.85rem}
-.rk.k1{background:#ff3d7f}.rk.k2{background:#ff7a2f}.rk.k3{background:#f5a400}
+.mr .ln{width:44px;margin:0 -4px 0 0;text-align:center}
 .mri{flex:1;min-width:0;display:grid;gap:8px}
 .mrt{font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mrm{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.82rem;color:var(--mute)}
-.mrm>*{font-style:normal}.mrm>*+*{border-left:1px solid var(--line);margin-left:8px;padding-left:8px}.mrm em{color:var(--ac);font-weight:700}
+.mrm>*{font-style:normal}.mrm>*+*{border-left:1px solid var(--line);margin-left:8px;padding-left:8px}.mrm em{color:var(--ac);font-weight:700}.mrm em svg{width:14px;height:14px;margin:0 3px -2px 0}
 </style>
 <style>
 /* simple player controls */
@@ -2432,18 +2432,19 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!fsEl.hidden)navBack(fsClose,h=>h.sheet)});
 let rkTab="movie";
-const rrow=(m,i)=>`<button type="button" class="mr" data-id="${esc(m.id)}"><span class="mrp">${posterL(m)}${i!=null?`<b class="rk${i<3?" k"+(i+1):""}">${i+1}</b>`:""}</span><span class="mri"><span class="mrt">${esc(m.title)}</span><span class="mrm">${m.rating?`<em>★ ${esc(m.rating)}</em>`:""}${m.release_year?`<i>${esc(m.release_year)}</i>`:""}${(m.genres||[]).slice(0,3).map(g=>`<i>${esc(g)}</i>`).join("")}</span></span></button>`;
+const SI={ArrowLeft:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>',Magnify:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg>',History:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3"/></svg>',Close:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>',CloseCircle:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z"/></svg>',Star:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>',Podium:'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,7.09L14.45,8.58L13.8,5.77L16,3.89L13.11,3.64L12,1L10.87,3.64L8,3.89L10.18,5.77L9.5,8.58L12,7.09M4,13.09L6.45,14.58L5.8,11.77L8,9.89L5.11,9.64L4,7L2.87,9.64L0,9.89L2.18,11.77L1.5,14.58L4,13.09M20,10.09L22.45,11.58L21.8,8.77L24,6.89L21.11,6.64L20,4L18.87,6.64L16,6.89L18.18,8.77L17.5,11.58L20,10.09M15,23H9V10H15V23M7,23H1V17H7V23M23,23H17V13H23V23Z"/></svg>'};
+const rrow=(m,i)=>`<button type="button" class="mr" data-id="${esc(m.id)}">${i!=null?`<span class="ln">${i+1}</span>`:""}<span class="mrp">${posterL(m)}</span><span class="mri"><span class="mrt">${esc(m.title)}</span><span class="mrm">${m.rating?`<em>${SI.Star}${esc(m.rating)}</em>`:""}${m.release_year?`<i>${esc(m.release_year)}</i>`:""}${(m.genres||[]).slice(0,3).map(g=>`<i>${esc(g)}</i>`).join("")}</span></span></button>`;
 function resHtml(){
   const q=sq.trim().toLowerCase();
   if(!q){
-    const top=movies.filter(m=>(m.type==="series")===(rkTab==="series")).sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,20);
-    return shHtml()+`<div class="rkt" role="tablist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9L8.4 13l.7-4L6.2 6.2l4-.6zM3 15h5v7H3zm6.5 1h5v6h-5zm6.500 2h5v4h-5z"/></svg>${[["movie","Movie"],["series","Series"]].map(([k,t])=>`<button type="button" role="tab" data-rk="${k}" aria-selected="${k===rkTab}">${t}</button>`).join("")}</div>${top.length?`<div class="mrl">${top.map(rrow).join("")}</div>`:'<p class="note">Nothing here yet.</p>'}`;
+    const top=movies.filter(m=>(m.type==="series")===(rkTab==="series")).sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,10);
+    return shHtml()+`<div class="rkt" role="tablist">${SI.Podium}${[["movie","Movie"],["series","Series"]].map(([k,t])=>`<button type="button" role="tab" data-rk="${k}" aria-selected="${k===rkTab}">${t}</button>`).join("")}</div>${top.length?`<div class="mrl">${top.map(rrow).join("")}</div>`:'<p class="note">Nothing here yet.</p>'}`;
   }
   const byCast=new Set();castIdx.forEach((ids,n)=>{if(n.includes(q))ids.forEach(i=>byCast.add(String(i)))});
   const l=movies.filter(m=>m.title.toLowerCase().includes(q)||(m.genres||[]).some(g=>g.toLowerCase().includes(q))||byCast.has(String(m.id)));
   return l.length?`<h2>Results</h2><div class="mrl">${l.map(m=>rrow(m)).join("")}</div>`:'<p class="note">No matches. Try another title, actor or genre.</p>';
 }
-const searchV=()=>`<div class="sb srw"><button type="button" class="sbk" data-v="home" aria-label="Back">${ic("back")}</button><div class="srb">${ic("search")}<input id="q" type="search" placeholder="Search movies and series" autocomplete="off" enterkeyhint="search" value="${esc(sq)}" aria-label="Search"><button type="button" class="sbx" data-shx="1" aria-label="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><button type="button" class="sgo" data-shgo="1">Search</button></div></div><div id="res">${resHtml()}</div>`;
+const searchV=()=>`<div class="sb srw"><button type="button" class="sbk" data-v="home" aria-label="Back">${SI.ArrowLeft}</button><div class="srb">${SI.Magnify}<input id="q" type="search" placeholder="Search movies and series" autocomplete="off" enterkeyhint="search" value="${esc(sq)}" aria-label="Search"><button type="button" class="sbx" data-shx="1" aria-label="Clear">${SI.CloseCircle}</button><button type="button" class="sgo" data-shgo="1">Search</button></div></div><div id="res">${resHtml()}</div>`;
 const curTheme=()=>document.documentElement.dataset.theme==="light"?"light":"dark";
 const themePart=()=>`<h3 class="lgh">Appearance</h3><div class="lgc"><b>Theme</b><p>How movies.net looks.</p><label class="lgs"><select id="themeSel" aria-label="Theme"><option value="dark"${curTheme()==="dark"?" selected":""}>Dark</option><option value="light"${curTheme()==="light"?" selected":""}>Light</option></select>${ic("chevron")}</label></div>`;
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="themeSel")setTheme(e.target.value)});
@@ -5572,7 +5573,7 @@ window.shLoad=shLoad;
 function shAdd(t){t=String(t||"").trim();if(t.length<2)return;const l=shGet().filter(x=>x.toLowerCase()!==t.toLowerCase());l.unshift(t.slice(0,60));shSet(l.slice(0,12))}
 function shHtml(){
   const h=shGet();
-  return h.length?`<div class="rcn"><div>${h.slice(0,8).map(t=>`<span><button type="button" data-sq="${esc(t)}">${esc(t)}</button><button type="button" class="rx" data-shd="${esc(t)}" aria-label="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`).join("")}</div><button type="button" class="shall" data-shc="1">Clear all</button></div>`:"";
+  return h.length?`<div class="rcn"><div>${h.slice(0,8).map(t=>`<span><button type="button" data-sq="${esc(t)}">${SI.History}<span class="q">${esc(t)}</span></button><button type="button" class="rx" data-shd="${esc(t)}" aria-label="Remove">${SI.Close}</button></span>`).join("")}</div><button type="button" class="shall" data-shc="1">Clear all</button></div>`:"";
 }
 shLoad();
 document.addEventListener("click",e=>{
