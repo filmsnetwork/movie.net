@@ -1624,9 +1624,6 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 #vp .vbrk{display:block;order:-1;flex-basis:100%;height:0}
 }
 /* phone Home arrangement */
-.mbc{display:flex;justify-content:space-around;margin-top:22px}
-.mbc button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);font-size:.76rem;font-weight:600;min-width:58px}
-.mbc svg{width:28px;height:28px;fill:currentColor;color:var(--ac);display:block}
 .mbx .sh{align-items:center;margin:20px 0 10px}.mbx .sh h2{margin:0;font-size:1.12rem}.mbx .sh .sa{color:var(--mute)}
 .mchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
 .mchips button{flex:none;border:0;background:none;color:var(--mute);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
@@ -2252,9 +2249,7 @@ function hpPool(k,l){
   if(k==="anime")return l.filter(m=>R(m)==="Japanese");
   return l;
 }
-/* ---- Phone Home: sticky bar, category icons, filtered rails and poster grids ---- */
-const MB={"movie":"M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A2.5,2.5 0 0,0 9.5,6.5A2.5,2.5 0 0,0 12,9A2.5,2.5 0 0,0 14.5,6.5A2.5,2.5 0 0,0 12,4M4.4,9.53C3.97,10.84 4.69,12.25 6,12.68C7.32,13.1 8.73,12.39 9.15,11.07C9.58,9.76 8.86,8.35 7.55,7.92C6.24,7.5 4.82,8.21 4.4,9.53M19.61,9.5C19.18,8.21 17.77,7.5 16.46,7.92C15.14,8.34 14.42,9.75 14.85,11.07C15.28,12.38 16.69,13.1 18,12.67C19.31,12.25 20.03,10.83 19.61,9.5M7.31,18.46C8.42,19.28 10,19.03 10.8,17.91C11.61,16.79 11.36,15.23 10.24,14.42C9.13,13.61 7.56,13.86 6.75,14.97C5.94,16.09 6.19,17.65 7.31,18.46M16.7,18.46C17.82,17.65 18.07,16.09 17.26,14.97C16.45,13.85 14.88,13.6 13.77,14.42C12.65,15.23 12.4,16.79 13.21,17.91C14,19.03 15.59,19.27 16.7,18.46M12,10.5A1.5,1.5 0 0,0 10.5,12A1.5,1.5 0 0,0 12,13.5A1.5,1.5 0 0,0 13.5,12A1.5,1.5 0 0,0 12,10.5Z","tv":"M8.16,3L6.75,4.41L9.34,7H4C2.89,7 2,7.89 2,9V19C2,20.11 2.89,21 4,21H20C21.11,21 22,20.11 22,19V9C22,7.89 21.11,7 20,7H14.66L17.25,4.41L15.84,3L12,6.84L8.16,3M4,9H17V19H4V9M19.5,9A1,1 0 0,1 20.5,10A1,1 0 0,1 19.5,11A1,1 0 0,1 18.5,10A1,1 0 0,1 19.5,9M19.5,12A1,1 0 0,1 20.5,13A1,1 0 0,1 19.5,14A1,1 0 0,1 18.5,13A1,1 0 0,1 19.5,12Z","anime":"M12,1L9,9L1,12L9,15L12,23L15,15L23,12L15,9L12,1Z","nolly":"M17.9,17.39C17.64,16.59 16.89,16 16,16H15V13A1,1 0 0,0 14,12H8V10H10A1,1 0 0,0 11,9V7H13A2,2 0 0,0 15,5V4.59C17.93,5.77 20,8.64 20,12C20,14.08 19.2,15.97 17.9,17.39M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.78 4.21,10.21L9,15V16A2,2 0 0,0 11,18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z","soon":"M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z","history":"M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3","user":"M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,6A2,2 0 0,0 10,8A2,2 0 0,0 12,10A2,2 0 0,0 14,8A2,2 0 0,0 12,6M12,13C14.67,13 20,14.33 20,17V20H4V17C4,14.33 9.33,13 12,13M12,14.9C9.03,14.9 5.9,16.36 5.9,17V18.1H18.1V17C18.1,16.36 14.97,14.9 12,14.9Z","mag":"M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"};
-const mbi=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MB[n]}"/></svg>`;
+/* ---- Phone Home: sticky bar, filtered rails and poster grids ---- */
 const isPhone=()=>matchMedia("(max-width:899px) and (pointer:coarse),(max-width:699px)").matches;
 let mChip={movie:"All",series:"All"};
 const mcard=m=>`<button type="button" class="c mc" data-id="${esc(m.id)}">${posterL(m).replace(/<\/div>$/,`${m.rating?`<em>${esc(m.rating)}</em>`:""}</div>`)}<b>${esc(m.title)}</b><small>${esc([m.release_year,String(m.country||"").length<4?m.country:"",(m.genres||[])[0]].filter(Boolean).join(" · "))}</small></button>`;
@@ -2274,17 +2269,15 @@ function homeM(l,weekly){
     return`<section>${head("t-"+type,title)}<div class="mchips">${chips.map(g=>`<button type="button" class="${g===c?"on":""}" data-act="mchip" data-s="${type}" data-mg="${esc(g)}">${esc(g)}</button>`).join("")}</div><div class="mbr">${list.slice(0,12).map(mcard).join("")}</div></section>`;
   };
   const grid=(id,title,list)=>list.length<3?"":(keep(id,title,list),`<section>${head(id,title)}<div class="${list.length<6?"mbr":"mbg"}">${list.slice(0,18).map(mcard).join("")}</div></section>`);
-  /* category icons */
   const yr=new Date().getFullYear();
   const cs=l.filter(m=>!m.demo&&((m.type==="movie"&&!m.video_url&&(!m.release_year||+m.release_year>=yr-1))||+m.release_year>yr));
-  const cats=[["movie","Movies",rs(l.filter(m=>m.type==="movie"))],["tv","Series",rs(l.filter(m=>m.type==="series"))],["anime","Anime",rs(l.filter(m=>R(m)==="Japanese"))],["nolly","Nollywood",rs(l.filter(m=>R(m)==="Nollywood"))],["soon","Upcoming",cs]].filter(c=>c[2].length).map(([k,t,a])=>{keep("c-"+k,t,a);return`<button type="button" data-act="shelf" data-hs="c-${k}">${mbi(k)}<span>${t}</span></button>`}).join("");
   /* popular categories: stacked posters */
   const tiles=[["Western Series",l.filter(m=>m.type==="series"&&R(m)==="Hollywood")],["Anime",l.filter(m=>R(m)==="Japanese")],["K-Drama",l.filter(m=>R(m)==="K-Drama")],["Nollywood",l.filter(m=>R(m)==="Nollywood")],["Bollywood",l.filter(m=>["Bollywood","South Indian"].includes(R(m)))],["Action",l.filter(m=>(m.genres||[]).some(g=>/action/i.test(g)))],["Animation",l.filter(m=>(m.genres||[]).some(g=>/animation/i.test(g)))]].filter(t=>t[1].length).map(([t,a],i)=>{const b=keep("p-"+i,t,rs(a));return`<button type="button" data-act="shelf" data-hs="p-${i}"><span class="stk">${b.slice(0,3).reverse().map(m=>`<u style="${bgOf(m)}"></u>`).join("")}</span><b>${t}</b></button>`}).join("");
   const cw=tab==="all"?cwList():[];
   const resume=cw.length?`<section><div class="sh"><h2>Continue Watching</h2><button type="button" class="sa" data-v="history" aria-label="See all Continue Watching">${ic("chevron")}</button></div><div class="cwr">${cw.slice(0,10).map(cwCard).join("")}</div></section>`:"";
   let coming="";
   if(cs.length){keep("coming","Coming Soon",cs);coming=`<section id="hs-coming">${head("coming","Coming Soon")}<div class="mbr">${cs.slice(0,12).map(m=>{const on=lists.watchlist.has(m.id);return`<div class="cs">${mcard(m)}<button type="button" class="rem${on?" on":""}" data-act="remind" data-mid="${esc(m.id)}">${on?"Reminded":"Remind me"}</button></div>`}).join("")}</div></section>`}
-  return`<div class="mbx">`+(cats?`<div class="mbc">${cats}</div>`:"")+resume+weekly+trend("movie","Trending Movies")+trend("series","Trending Series")+(tiles?`<section><div class="sh"><h2>Popular Categories</h2></div><div class="mtiles">${tiles}</div></section>`:"")+
+  return`<div class="mbx">`+resume+weekly+trend("movie","Trending Movies")+trend("series","Trending Series")+(tiles?`<section><div class="sh"><h2>Popular Categories</h2></div><div class="mtiles">${tiles}</div></section>`:"")+
     grid("upd","Recently Updated",newest.slice(0,18))+coming+
     grid("hmov","Hollywood Movies",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="movie")))+
     grid("hser","Western Series",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="series")))+
