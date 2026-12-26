@@ -1623,6 +1623,21 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 #vp #vpv,#vp #vnx,#vp #veps{order:-2}
 #vp .vbrk{display:block;order:-1;flex-basis:100%;height:0}
 }
+/* Home arrangement: even spacing, one heading style, numbered Top 10 */
+#view .sh{align-items:center;margin:26px 0 12px}#view .sh h2{margin:0}
+#hs-top .sh,#hs-weekly .sh,#hs-coming .sh{margin-top:26px}
+.sh button.sa[aria-label^="See all"]::before{content:"See all";font-size:.82rem;font-weight:600}
+.sh button.sa[aria-label^="See all"]{color:var(--mute);gap:0}.sh button.sa[aria-label^="See all"] svg{width:18px;height:18px}
+.hpt button{border-radius:999px!important}
+.row.t10{gap:10px}
+.tw{flex:0 0 auto;display:flex;align-items:flex-start;scroll-snap-align:start}
+.tw .c{flex:0 0 var(--cw);width:var(--cw);margin-left:-12px;z-index:1}
+.tw .c::before{display:none}
+.tn{font-size:6.2rem;font-weight:900;line-height:1;letter-spacing:-.08em;align-self:flex-start;margin-top:calc(var(--cw)*1.5 - 5.4rem);color:var(--bg);-webkit-text-stroke:5px var(--mute);paint-order:stroke fill;text-align:right;padding-right:.06em}
+#hs-cw .cwr{padding-bottom:0}
+.rem{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--s);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:10px}
+.rem .i{width:1.05em;height:1.05em;color:var(--ac)}.rem.on{background:var(--s2)}
+#hs-cw .cwr{margin:0}
 </style>
 
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com" crossorigin><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://archive.org" crossorigin><link rel="dns-prefetch" href="https://archive.org"><link rel="preconnect" href="https://miqxdcihveangntqucib.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
@@ -2228,6 +2243,8 @@ function hpPool(k,l){
   if(k==="anime")return l.filter(m=>R(m)==="Japanese");
   return l;
 }
+const BELL='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>';
+const remHtml=on=>(on?ic("check"):BELL)+"<span>"+(on?"Reminded":"Remind me")+"</span>";
 function homeV(){
   const l=movies.filter(m=>tab==="all"||m.type===tab);
   if(!l.length)return'<p class="note">Nothing here yet.</p>';
@@ -2235,25 +2252,34 @@ function homeV(){
   const dn=demo?'<p class="note">Showing demo titles. Add rows to the <b>movies</b> table in Supabase and they replace these.</p>':"";
   const fs=l.filter(m=>m.is_featured).slice(0,5);if(!fs.length)fs.push(l[0]);
   const R=regionOf,gen=re=>l.filter(m=>(m.genres||[]).some(x=>re.test(x))),rs=a=>[...a].sort(byRate);
+  const seen=new Set();
+  const fresh=a=>{const r=[...a.filter(m=>!seen.has(m.id)),...a.filter(m=>seen.has(m.id))];r.slice(0,3).forEach(m=>seen.add(m.id));return r};
   const shelf=(id,title,list,o={})=>{
     if(list.length<(o.min||3))return"";
     HS[id]={title,list};
+    if(!o.keep)list=fresh(list);
     return`<section id="hs-${id}"><div class="sh"><h2>${esc(title)}</h2><button type="button" class="sa" data-act="shelf" data-hs="${esc(id)}" aria-label="See all ${esc(title)}">${ic("chevron")}</button></div><div class="row">${list.slice(0,12).map((m,i)=>card(m,o.rank?i+1:0,1)).join("")}</div></section>`;
   };
   /* Top Picks with sub-tabs */
   const tabs=HP_TABS.filter(([k])=>k==="global"||hpPool(k,l).length>=3);
   if(!tabs.some(([k])=>k===hpTab))hpTab="global";
   const tp=rs(hpPool(hpTab,l));HS.top={title:"Top Picks",list:tp};
-  const top=`<section id="hs-top"><div class="sh"><h2>Top Picks</h2><button type="button" class="sa" data-act="shelf" data-hs="top" aria-label="See all Top Picks">${ic("chevron")}</button></div>${tabs.length>1?`<div class="hpt" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===hpTab}" class="${k===hpTab?"on":""}" data-act="hptab" data-hk="${k}">${t}</button>`).join("")}</div>`:""}<div class="row">${tp.slice(0,12).map((m,i)=>card(m,i+1,1)).join("")}</div></section>`;
+  const top=`<section id="hs-top"><div class="sh"><h2>Top Picks</h2><button type="button" class="sa" data-act="shelf" data-hs="top" aria-label="See all Top Picks">${ic("chevron")}</button></div>${tabs.length>1?`<div class="hpt" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===hpTab}" class="${k===hpTab?"on":""}" data-act="hptab" data-hk="${k}">${t}</button>`).join("")}</div>`:""}<div class="row">${tp.slice(0,12).map(m=>card(m,0,1)).join("")}</div></section>`;
+  tp.slice(0,3).forEach(m=>seen.add(m.id));
   /* Weekly TOP: best rated of the newest additions */
-  const weekly=shelf("weekly","Weekly TOP",rs([...l].sort(byNew).slice(0,40)).slice(0,10));
+  const wl=rs([...l].sort(byNew).slice(0,40)).slice(0,10);
+  if(wl.length>=3){HS.weekly={title:"Top 10 This Week",list:wl};wl.slice(0,3).forEach(m=>seen.add(m.id))}
+  const weekly=wl.length<3?"":`<section id="hs-weekly"><div class="sh"><h2>Top 10 This Week</h2><button type="button" class="sa" data-act="shelf" data-hs="weekly" aria-label="See all Top 10 This Week">${ic("chevron")}</button></div><div class="row t10">${wl.map((m,i)=>`<div class="tw"><span class="tn" aria-hidden="true">${i+1}</span>${card(m,0,1)}</div>`).join("")}</div></section>`;
+  /* Continue watching comes first when there is something to resume */
+  const cw=tab==="all"?cwList():[];
+  const resume=cw.length?`<section id="hs-cw"><div class="sh"><h2>Continue Watching</h2><button type="button" class="sa" data-v="history" aria-label="See all Continue Watching">${ic("chevron")}</button></div><div class="cwr">${cw.slice(0,10).map(cwCard).join("")}</div></section>`:"";
   /* Coming soon: not playable yet, or releasing later */
   const yr=new Date().getFullYear();
   const cs=l.filter(m=>!m.demo&&((m.type==="movie"&&!m.video_url&&(!m.release_year||+m.release_year>=yr-1))||+m.release_year>yr));
   let coming="";
   if(cs.length){
     HS.coming={title:"Coming Soon",list:cs};
-    coming=`<section id="hs-coming"><div class="sh"><h2>Coming Soon</h2><button type="button" class="sa" data-act="shelf" data-hs="coming" aria-label="See all Coming Soon">${ic("chevron")}</button></div><div class="row">${cs.slice(0,12).map(m=>{const on=lists.watchlist.has(m.id);return`<div class="cs"><button class="c" data-id="${esc(m.id)}" data-y="${esc(m.release_year||"")}">${posterL(m)}<span class="csd">${esc(m.release_year||"Soon")}</span><b>${esc(m.title)}</b><small>${esc((m.genres||[])[0]||"")}</small></button><button type="button" class="rem${on?" on":""}" data-act="remind" data-mid="${esc(m.id)}">${on?"Reminded":"Remind me"}</button></div>`}).join("")}</div></section>`;
+    coming=`<section id="hs-coming"><div class="sh"><h2>Coming Soon</h2><button type="button" class="sa" data-act="shelf" data-hs="coming" aria-label="See all Coming Soon">${ic("chevron")}</button></div><div class="row">${cs.slice(0,12).map(m=>{const on=lists.watchlist.has(m.id);return`<div class="cs"><button class="c" data-id="${esc(m.id)}" data-y="${esc(m.release_year||"")}">${posterL(m)}<span class="csd">${esc(m.release_year||"Soon")}</span><b>${esc(m.title)}</b><small>${esc((m.genres||[])[0]||"")}</small></button><button type="button" class="rem${on?" on":""}" data-act="remind" data-mid="${esc(m.id)}">${remHtml(on)}</button></div>`}).join("")}</div></section>`;
   }
   /* More from the most-listed star */
   let more="";
@@ -2263,12 +2289,12 @@ function homeV(){
   }
   const pills=`<div class="hpills"><button type="button" data-act="hpgo" data-hg="top">All</button><button type="button" data-act="hpgo" data-hg="top">Trending</button><button type="button" data-act="hpgo" data-hg="${weekly?"weekly":"top"}">New</button>${cs.length?'<button type="button" data-act="hpgo" data-hg="coming">Upcoming</button>':""}</div>`;
   const search=`<div class="nbar"><span class="nlogo">movies<i>.net</i></span><button type="button" class="nfind" data-v="search" aria-label="Search">${ic("search")}</button></div>`;
-  return dn+heroHtml(fs).replace('<div class="hz">','<div class="hz">'+search)+pills+top+weekly+coming+
+  return dn+heroHtml(fs).replace('<div class="hz">','<div class="hz">'+search)+pills+resume+top+weekly+coming+
     shelf("nolly","HOT Nollywood Movie",rs(l.filter(m=>R(m)==="Nollywood")))+
     shelf("hmov","Hollywood Movies",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="movie")))+
     shelf("hser","Hollywood Series",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="series")))+
     shelf("action","Action Thrillers",rs(gen(/action|thriller/i)))+
-    shelf("new","Just Added",[...l].sort(byNew))+
+    shelf("new","Just Added",[...l].sort(byNew),{keep:1})+
     shelf("halloween","Halloween Special",rs(gen(/horror/i)))+
     shelf("cn","Chinese Hot",rs(l.filter(m=>R(m)==="Chinese")))+
     shelf("kd","Hot K-Drama",rs(l.filter(m=>R(m)==="K-Drama")))+
@@ -3063,7 +3089,7 @@ document.addEventListener("click",async e=>{
     else if(a==="shelf")openShelf(d.hs);
     else if(a==="hptab"){hpTab=d.hk;render()}
     else if(a==="hpgo"){const t=document.getElementById("hs-"+d.hg);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
-    else if(a==="remind"){cur=movies.find(x=>String(x.id)===d.mid);if(cur)toggle("watchlist",el).then(()=>{const on=lists.watchlist.has(d.mid);document.querySelectorAll(`.rem[data-mid="${CSS.escape(d.mid)}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=on?"Reminded":"Remind me"});cur=null})}
+    else if(a==="remind"){cur=movies.find(x=>String(x.id)===d.mid);if(cur)toggle("watchlist",el).then(()=>{const on=lists.watchlist.has(d.mid);document.querySelectorAll(`.rem[data-mid="${CSS.escape(d.mid)}"]`).forEach(b=>{b.classList.toggle("on",on);b.innerHTML=remHtml(on)});cur=null})}
     else if(a==="fsopen")fsOpen();
     else if(a==="fsclose")navBack(fsClose,h=>h.sheet);
     else if(a==="dreset"){dq="";dflt="all";dst="all";dgn="";dsort="new";render()}
