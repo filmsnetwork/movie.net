@@ -2323,11 +2323,9 @@ function homeM(l,weekly){
   const cs=l.filter(m=>!m.demo&&((m.type==="movie"&&!m.video_url&&(!m.release_year||+m.release_year>=yr-1))||+m.release_year>yr));
   /* popular categories: stacked posters */
   const tiles=[["Western Series",l.filter(m=>m.type==="series"&&R(m)==="Hollywood")],["Anime",l.filter(m=>R(m)==="Japanese")],["K-Drama",l.filter(m=>R(m)==="K-Drama")],["Nollywood",l.filter(m=>R(m)==="Nollywood")],["Bollywood",l.filter(m=>["Bollywood","South Indian"].includes(R(m)))],["Action",l.filter(m=>(m.genres||[]).some(g=>/action/i.test(g)))],["Animation",l.filter(m=>(m.genres||[]).some(g=>/animation/i.test(g)))]].filter(t=>t[1].length).map(([t,a],i)=>{const b=keep("p-"+i,t,rs(a));return`<button type="button" data-act="shelf" data-hs="p-${i}"><span class="stk">${b.slice(0,3).reverse().map(m=>`<u style="${bgOf(m)}"></u>`).join("")}</span><b>${t}</b></button>`}).join("");
-  const cw=tab==="all"?cwList():[];
-  const resume=cw.length?`<section><div class="sh"><h2>Continue Watching</h2><button type="button" class="sa" data-v="history" aria-label="See all Continue Watching">${ic("chevron")}</button></div><div class="cwr">${cw.slice(0,10).map(cwCard).join("")}</div></section>`:"";
   let coming="";
   if(cs.length){keep("coming","Coming Soon",cs);coming=`<section id="hs-coming">${head("coming","Coming Soon")}<div class="mbr">${cs.slice(0,12).map(m=>{const on=lists.watchlist.has(m.id);return`<div class="cs">${mcard(m)}<button type="button" class="rem${on?" on":""}" data-act="remind" data-mid="${esc(m.id)}">${on?"Reminded":"Remind me"}</button></div>`}).join("")}</div></section>`}
-  return`<div class="mbx">`+resume+weekly+trend("movie","Trending Movies")+trend("series","Trending Series")+(tiles?`<section><div class="sh"><h2>Popular Categories</h2></div><div class="mtiles">${tiles}</div></section>`:"")+
+  return`<div class="mbx">`+weekly+trend("movie","Trending Movies")+trend("series","Trending Series")+(tiles?`<section><div class="sh"><h2>Popular Categories</h2></div><div class="mtiles">${tiles}</div></section>`:"")+
     grid("upd","Recently Updated",newest.slice(0,18))+coming+
     grid("hmov","Hollywood Movies",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="movie")))+
     grid("hser","Western Series",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="series")))+
