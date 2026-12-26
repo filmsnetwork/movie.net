@@ -1624,15 +1624,9 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 #vp .vbrk{display:block;order:-1;flex-basis:100%;height:0}
 }
 /* phone Home arrangement */
-.mbh{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -4vw;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
-.mbt{display:flex;align-items:center;justify-content:space-between}
-.mbt .nlogo{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--ink);text-shadow:none}.mbt .nlogo i{font-style:normal;color:var(--ac)}
-.mbt button{background:none;border:0;color:var(--ink);padding:6px 4px 6px 14px}.mbt svg{width:25px;height:25px;fill:currentColor;display:block}
-.mbs{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:11px 16px;border:0;border-radius:999px;background:var(--s2);color:var(--mute);font-size:.9rem;text-align:left}.mbs svg{width:20px;height:20px;fill:currentColor}
-.mbc{display:flex;justify-content:space-around;margin-top:12px}
+.mbc{display:flex;justify-content:space-around;margin-top:22px}
 .mbc button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);font-size:.76rem;font-weight:600;min-width:58px}
 .mbc svg{width:28px;height:28px;fill:currentColor;color:var(--ac);display:block}
-.mbx .hz{margin-top:2px}
 .mbx .sh{align-items:center;margin:20px 0 10px}.mbx .sh h2{margin:0;font-size:1.12rem}.mbx .sh .sa{color:var(--mute)}
 .mchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
 .mchips button{flex:none;border:0;background:none;color:var(--mute);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
@@ -2264,7 +2258,7 @@ const mbi=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MB[n]}"/></
 const isPhone=()=>matchMedia("(max-width:899px) and (pointer:coarse),(max-width:699px)").matches;
 let mChip={movie:"All",series:"All"};
 const mcard=m=>`<button type="button" class="c mc" data-id="${esc(m.id)}">${posterL(m).replace(/<\/div>$/,`${m.rating?`<em>${esc(m.rating)}</em>`:""}</div>`)}<b>${esc(m.title)}</b><small>${esc([m.release_year,String(m.country||"").length<4?m.country:"",(m.genres||[])[0]].filter(Boolean).join(" · "))}</small></button>`;
-function homeM(l,fs){
+function homeM(l,weekly){
   const R=regionOf,rs=a=>[...a].sort(byRate),newest=[...l].sort(byNew);
   const head=(id,t)=>`<div class="sh"><h2>${esc(t)}</h2>${id?`<button type="button" class="sa" data-act="shelf" data-hs="${id}" aria-label="See all ${esc(t)}">${ic("chevron")}</button>`:""}</div>`;
   const keep=(id,title,list)=>(HS[id]={title,list},list);
@@ -2280,18 +2274,17 @@ function homeM(l,fs){
     return`<section>${head("t-"+type,title)}<div class="mchips">${chips.map(g=>`<button type="button" class="${g===c?"on":""}" data-act="mchip" data-s="${type}" data-mg="${esc(g)}">${esc(g)}</button>`).join("")}</div><div class="mbr">${list.slice(0,12).map(mcard).join("")}</div></section>`;
   };
   const grid=(id,title,list)=>list.length<3?"":(keep(id,title,list),`<section>${head(id,title)}<div class="${list.length<6?"mbr":"mbg"}">${list.slice(0,18).map(mcard).join("")}</div></section>`);
-  /* category icons under the search box */
+  /* category icons */
   const yr=new Date().getFullYear();
   const cs=l.filter(m=>!m.demo&&((m.type==="movie"&&!m.video_url&&(!m.release_year||+m.release_year>=yr-1))||+m.release_year>yr));
-  const cats=[["movie","Movies",rs(l.filter(m=>m.type==="movie"))],["tv","Series",rs(l.filter(m=>m.type==="series"))],["anime","Anime",rs(l.filter(m=>R(m)==="Japanese"))],["nolly","Nollywood",rs(l.filter(m=>R(m)==="Nollywood"))],["soon","Upcoming",cs]].filter(c=>c[2].length).map(([k,t,a])=>{keep("c-"+k,t,a);return`<button type="button" data-act="shelf" data-hs="c-${k}"><i class="ci-${k}">${mbi(k)}</i><span>${t}</span></button>`}).join("");
-  const top=`<div class="mbh"><div class="mbt"><span class="nlogo">movies<i>.net</i></span><span><button type="button" data-v="history" aria-label="Continue Watching">${mbi("history")}</button><button type="button" data-v="me" aria-label="Profile">${mbi("user")}</button></span></div><button type="button" class="mbs" data-v="search">${mbi("mag")}<span>Search movies and series</span></button><div class="mbc">${cats}</div></div>`;
+  const cats=[["movie","Movies",rs(l.filter(m=>m.type==="movie"))],["tv","Series",rs(l.filter(m=>m.type==="series"))],["anime","Anime",rs(l.filter(m=>R(m)==="Japanese"))],["nolly","Nollywood",rs(l.filter(m=>R(m)==="Nollywood"))],["soon","Upcoming",cs]].filter(c=>c[2].length).map(([k,t,a])=>{keep("c-"+k,t,a);return`<button type="button" data-act="shelf" data-hs="c-${k}">${mbi(k)}<span>${t}</span></button>`}).join("");
   /* popular categories: stacked posters */
   const tiles=[["Western Series",l.filter(m=>m.type==="series"&&R(m)==="Hollywood")],["Anime",l.filter(m=>R(m)==="Japanese")],["K-Drama",l.filter(m=>R(m)==="K-Drama")],["Nollywood",l.filter(m=>R(m)==="Nollywood")],["Bollywood",l.filter(m=>["Bollywood","South Indian"].includes(R(m)))],["Action",l.filter(m=>(m.genres||[]).some(g=>/action/i.test(g)))],["Animation",l.filter(m=>(m.genres||[]).some(g=>/animation/i.test(g)))]].filter(t=>t[1].length).map(([t,a],i)=>{const b=keep("p-"+i,t,rs(a));return`<button type="button" data-act="shelf" data-hs="p-${i}"><span class="stk">${b.slice(0,3).reverse().map(m=>`<u style="${bgOf(m)}"></u>`).join("")}</span><b>${t}</b></button>`}).join("");
   const cw=tab==="all"?cwList():[];
   const resume=cw.length?`<section><div class="sh"><h2>Continue Watching</h2><button type="button" class="sa" data-v="history" aria-label="See all Continue Watching">${ic("chevron")}</button></div><div class="cwr">${cw.slice(0,10).map(cwCard).join("")}</div></section>`:"";
   let coming="";
-  if(cs.length){keep("coming","Coming Soon",cs);coming=`<section>${head("coming","Coming Soon")}<div class="mbr">${cs.slice(0,12).map(m=>{const on=lists.watchlist.has(m.id);return`<div class="cs">${mcard(m)}<button type="button" class="rem${on?" on":""}" data-act="remind" data-mid="${esc(m.id)}">${on?"Reminded":"Remind me"}</button></div>`}).join("")}</div></section>`}
-  return top+`<div class="mbx">`+heroHtml(fs)+resume+trend("movie","Trending Movies")+trend("series","Trending Series")+(tiles?`<section><div class="sh"><h2>Popular Categories</h2></div><div class="mtiles">${tiles}</div></section>`:"")+
+  if(cs.length){keep("coming","Coming Soon",cs);coming=`<section id="hs-coming">${head("coming","Coming Soon")}<div class="mbr">${cs.slice(0,12).map(m=>{const on=lists.watchlist.has(m.id);return`<div class="cs">${mcard(m)}<button type="button" class="rem${on?" on":""}" data-act="remind" data-mid="${esc(m.id)}">${on?"Reminded":"Remind me"}</button></div>`}).join("")}</div></section>`}
+  return`<div class="mbx">`+(cats?`<div class="mbc">${cats}</div>`:"")+resume+weekly+trend("movie","Trending Movies")+trend("series","Trending Series")+(tiles?`<section><div class="sh"><h2>Popular Categories</h2></div><div class="mtiles">${tiles}</div></section>`:"")+
     grid("upd","Recently Updated",newest.slice(0,18))+coming+
     grid("hmov","Hollywood Movies",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="movie")))+
     grid("hser","Western Series",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="series")))+
@@ -2309,7 +2302,6 @@ function homeV(){
   HS={};
   const dn=demo?'<p class="note">Showing demo titles. Add rows to the <b>movies</b> table in Supabase and they replace these.</p>':"";
   const fs=l.filter(m=>m.is_featured).slice(0,5);if(!fs.length)fs.push(l[0]);
-  if(isPhone())return dn+homeM(l,fs);
   const R=regionOf,gen=re=>l.filter(m=>(m.genres||[]).some(x=>re.test(x))),rs=a=>[...a].sort(byRate);
   const shelf=(id,title,list,o={})=>{
     if(list.length<(o.min||3))return"";
@@ -2339,7 +2331,9 @@ function homeV(){
   }
   const pills=`<div class="hpills"><button type="button" data-act="hpgo" data-hg="top">All</button><button type="button" data-act="hpgo" data-hg="top">Trending</button><button type="button" data-act="hpgo" data-hg="${weekly?"weekly":"top"}">New</button>${cs.length?'<button type="button" data-act="hpgo" data-hg="coming">Upcoming</button>':""}</div>`;
   const search=`<div class="nbar"><span class="nlogo">movies<i>.net</i></span><button type="button" class="nfind" data-v="search" aria-label="Search">${ic("search")}</button></div>`;
-  return dn+heroHtml(fs).replace('<div class="hz">','<div class="hz">'+search)+pills+top+weekly+coming+
+  const lead=dn+heroHtml(fs).replace('<div class="hz">','<div class="hz">'+search)+pills+top;
+  if(isPhone())return lead+homeM(l,weekly);  /* phones: same top, new arrangement below Top Picks */
+  return lead+weekly+coming+
     shelf("nolly","HOT Nollywood Movie",rs(l.filter(m=>R(m)==="Nollywood")))+
     shelf("hmov","Hollywood Movies",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="movie")))+
     shelf("hser","Hollywood Series",rs(l.filter(m=>R(m)==="Hollywood"&&m.type==="series")))+
