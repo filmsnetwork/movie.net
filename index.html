@@ -1644,6 +1644,41 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 .stk{display:block;position:relative;height:108px;width:92px;margin:0 auto}
 .stk u{position:absolute;width:72px;height:108px;border-radius:7px;background-size:cover;background-position:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .stk u:nth-last-child(1){left:0;top:0}.stk u:nth-last-child(2){left:11px;top:6px;height:96px}.stk u:nth-last-child(3){left:21px;top:12px;height:84px}
+/* player: subtitle sheet, online results */
+#vp .vmenu .mi{width:21px;height:21px;fill:currentColor;flex:none}
+#vp .vmenu .shd span.ico{flex:none}
+#vp .vmenu .shd .x .mi{width:19px;height:19px}
+#vp .vmenu .shd h4 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+#vp .shd h4{min-width:0}
+#vp .vmenu .tls{display:flex;gap:8px;margin:0 14px 10px;flex:none}
+#vp .vmenu .tls button.tl{flex:1;margin:0;width:auto;flex-direction:column;justify-content:center;gap:6px;padding:12px 4px;font-size:.76rem;text-align:center}
+#vp .vmenu .tl .mi{color:var(--ac);width:24px;height:24px}
+#vp .vmenu button.on:has(.mi):before{display:none}
+#vp .vmenu button.on .mi{color:var(--ac)}
+#vp .vmenu .mh .mi{width:14px;height:14px;vertical-align:-2px}
+#vp .vmenu .syn{display:flex;align-items:center;gap:12px;margin:0 14px 8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);color:#e9ebef;font-weight:600;font-size:.92rem;flex:none}
+#vp .vmenu .syn span{flex:1}.syn small{display:block;font-weight:500;font-size:.72rem;color:#9aa1ad}
+#vp .vmenu .syn button{margin:0;width:36px;height:36px;padding:0;border-radius:50%;justify-content:center;background:rgba(255,255,255,.1)}
+.syn b{min-width:52px;text-align:center;font-size:.86rem;color:var(--ac)}
+#vp .vmenu .mty{text-align:center;padding:14px 24px 16px;color:#9aa1ad;flex:none}.mty b{display:block;color:#fff;margin-top:8px}.mty p{margin:4px 0 0;font-size:.82rem}
+#vp .vmenu .mty .mi{width:34px;height:34px}
+#vp .vmenu .mty button.rt2{width:auto;margin:12px auto 0;padding:8px 20px;background:var(--ac);color:var(--onac)}
+#vp .vmenu .lgs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 14px 10px;flex:none}
+#vp .vmenu .lgs button.lg{flex:none;width:auto;margin:0;padding:7px 14px;border-radius:99px;font-size:.82rem}
+#vp .vmenu .lgs button.lg.on:before{display:none}
+#vp .vmenu .flt{display:flex;align-items:center;gap:8px;margin:0 14px 10px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.07);color:#9aa1ad;flex:none}
+.flt input{flex:1;min-width:0;background:none;border:0;color:#fff;padding:10px 0;font:inherit;font-size:.86rem;outline:0}
+#vp .vmenu button.sres{gap:12px;padding:11px 14px}
+.sfm{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:.64rem;font-weight:800;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.sif{flex:1;min-width:0;text-align:left}.sif b{display:block;font-size:.9rem}.sif i{font-style:normal;font-size:.6rem;border:1px solid #9aa1ad;border-radius:4px;padding:0 4px;color:#9aa1ad;vertical-align:1px}
+.sif small{display:block;color:#9aa1ad;font-weight:500;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skl i{display:block;height:62px;margin:0 14px 8px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.11),rgba(255,255,255,.05)) 0 0/200% 100%;animation:skl 1.1s linear infinite}@keyframes skl{to{background-position:-200% 0}}
+#vp .vmenu a.web{display:flex;align-items:center;gap:12px;margin:4px 14px 8px;padding:12px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--ac) 55%,transparent);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;flex:none}
+a.web span{flex:1}a.web small{display:block;color:#9aa1ad;font-weight:500;font-size:.72rem}#vp a.web .mi:first-child{color:var(--ac)}
+#vp .vmenu .shd button.x.bk{position:static;margin:0;order:0}
+#vp .vmenu .shd button.x.bk .mi{color:#fff}
+#vp .vmenu .mty .mi{display:block;margin:0 auto}
+#vp .vmenu .mty b,#vp .vmenu .sif b{color:#fff}
 </style>
 
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com" crossorigin><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://archive.org" crossorigin><link rel="dns-prefetch" href="https://archive.org"><link rel="preconnect" href="https://miqxdcihveangntqucib.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
@@ -6073,54 +6108,135 @@ if(typeof role!=="undefined"&&role==="admin")alStart();
 })();
 </script>
 <script>
-/* ============ Find subtitles online (open source: Wyzie Subs / OpenSubtitles via the subs-find function) ============ */
+/* ============ Subtitles (tracks, timing, online search), sleep timer and repeat ============ */
 (function(){
-  var srt2vtt=function(t){t=String(t||"").replace(/\r/g,"").replace(/^﻿/,"");return /^WEBVTT/.test(t)?t:"WEBVTT\n\n"+t.replace(/(\d+:\d+:\d+),(\d+)/g,"$1.$2")};
-  var found=[];
-  var langs=function(){var l=(navigator.language||"en").slice(0,2).toLowerCase();return l==="en"?"en":l+",en"};
-  var menu=function(h){var m=$("#vmenu");if(!m)return;m.innerHTML=h;m.dataset.k="ccfind";m.className="vmenu k-ccfind";m.hidden=false;if(window.showVc)showVc()};
-  var back='<div class="mhd"><button data-vc="m:cc" aria-label="Back">‹ Back</button><span>Find subtitles online</span></div>';
-  var msg=function(t){menu(back+'<p class="mnone">'+t+'</p>')};
-  var search=async function(lang){
+  var I={"back":"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z","close":"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z","cc":"M20,4A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4H20M20,18V6H4V18H20M6,10H8V12H6V10M6,14H14V16H6V14M16,14H18V16H16V14M10,10H18V12H10V10Z","web":"M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M14.34,14H9.66C9.56,13.34 9.5,12.68 9.5,12C9.5,11.32 9.56,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M12,19.96C11.17,18.76 10.5,17.43 10.09,16H13.91C13.5,17.43 12.83,18.76 12,19.96M8,8H5.08C6.03,6.34 7.57,5.06 9.4,4.44C8.8,5.55 8.35,6.75 8,8M5.08,16H8C8.35,17.25 8.8,18.45 9.4,19.56C7.57,18.93 6.03,17.65 5.08,16M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14M12,4.03C12.83,5.23 13.5,6.57 13.91,8H10.09C10.5,6.57 11.17,5.23 12,4.03M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.34 18.92,8M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z","up":"M2 12H4V17H20V12H22V17C22 18.11 21.11 19 20 19H4C2.9 19 2 18.11 2 17V12M12 2L6.46 7.46L7.88 8.88L11 5.75V15H13V5.75L16.13 8.88L17.55 7.45L12 2Z","size":"M2 4V7H7V19H10V7H15V4H2M21 9H12V12H15V19H18V12H21V9Z","sync":"M11 8H13V14H11V8M12 20C8.13 20 5 16.87 5 13S8.13 6 12 6C15.19 6 17.88 8.14 18.72 11.05C19 11 19.24 11 19.5 11C19.94 11 20.38 11.05 20.8 11.13C20.5 9.74 19.89 8.46 19.03 7.39L20.45 5.97C20 5.46 19.55 5 19.04 4.56L17.62 6C16.07 4.74 14.12 4 12 4C7.03 4 3 8.03 3 13S7.03 22 12 22C12.87 22 13.7 21.87 14.5 21.65C14.05 21.11 13.7 20.5 13.45 19.85C13 19.95 12.5 20 12 20M15 1H9V3H15V1M19 13.5V12L16.75 14.25L19 16.5V15C20.38 15 21.5 16.12 21.5 17.5C21.5 17.9 21.41 18.28 21.24 18.62L22.33 19.71C22.75 19.08 23 18.32 23 17.5C23 15.29 21.21 13.5 19 13.5M19 20C17.62 20 16.5 18.88 16.5 17.5C16.5 17.1 16.59 16.72 16.76 16.38L15.67 15.29C15.25 15.92 15 16.68 15 17.5C15 19.71 16.79 21.5 19 21.5V23L21.25 20.75L19 18.5V20Z","find":"M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z","down":"M2 12H4V17H20V12H22V17C22 18.11 21.11 19 20 19H4C2.9 19 2 18.11 2 17V12M12 15L17.55 9.54L16.13 8.13L13 11.25V2H11V11.25L7.88 8.13L6.46 9.55L12 15Z","none":"M20,4A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4H20M20,18V6H4V18H20M6,10H8V12H6V10M6,14H14V16H6V14M16,14H18V16H16V14M10,10H18V12H10V10Z","off":"M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M14.59,8L12,10.59L9.41,8L8,9.41L10.59,12L8,14.59L9.41,16L12,13.41L14.59,16L16,14.59L13.41,12L16,9.41L14.59,8Z","ok":"M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z","dot":"M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z","minus":"M19,13H5V11H19V13Z","plus":"M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z","warn":"M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z","ext":"M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z","sleep":"M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z","loop":"M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z","tune":"M8 13C6.14 13 4.59 14.28 4.14 16H2V18H4.14C4.59 19.72 6.14 21 8 21S11.41 19.72 11.86 18H22V16H11.86C11.41 14.28 9.86 13 8 13M8 19C6.9 19 6 18.1 6 17C6 15.9 6.9 15 8 15S10 15.9 10 17C10 18.1 9.1 19 8 19M19.86 6C19.41 4.28 17.86 3 16 3S12.59 4.28 12.14 6H2V8H12.14C12.59 9.72 14.14 11 16 11S19.41 9.72 19.86 8H22V6H19.86M16 9C14.9 9 14 8.1 14 7C14 5.9 14.9 5 16 5S18 5.9 18 7C18 8.1 17.1 9 16 9Z","lang":"M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07M18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10M15.88,17L17.5,12.67L19.12,17H15.88Z","right":"M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"};
+  var mi=function(n){return'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[n]+'"/></svg>'};
+  var srt2vtt=function(t){t=String(t||"").replace(/\r/g,"").replace(/^\uFEFF/,"");return /^WEBVTT/.test(t)?t:"WEBVTT\n\n"+t.replace(/(\d+:\d+:\d+),(\d+)/g,"$1.$2")};
+  var LG=[["en","English"],["fr","French"],["rw","Kinyarwanda"],["sw","Swahili"],["es","Spanish"],["ar","Arabic"],["pt","Portuguese"]];
+  var TL=[["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["zh-CN","简体中文"],["zh-TW","繁体中文"],["ar","عربي"],["es","Español"],["fr","Français"],["pt","Português"],["ru","Русский"],["hi","हिन्दी"],["tr","Türkçe"],["de","Deutsch"]];
+  var swh=function(on){return'<i class="sw'+(on?" on":"")+'"></i>'};
+  var st={lang:"en",q:"",rows:[],state:"idle",note:"",id:0},off=0,sleepT=0,sleepV="0";
+  var menu=function(k,h){var m=$("#vmenu");if(!m)return;m.innerHTML=h;m.dataset.k=k;m.className="vmenu k-"+k;m.hidden=false;showVc()};
+  var head=function(icon,t,s,back){return'<div class="shd">'+(back?'<button class="x bk" data-vc="m:'+back+'" aria-label="Back">'+mi("back")+'</button>':'<span class="ico">'+mi(icon)+'</span>')+'<h4>'+t+'<small>'+s+'</small></h4><button class="x" data-vc="x" aria-label="Close">'+mi("close")+'</button></div>'};
+  var row=function(vc,icon,t,on,extra){return'<button class="'+(on?"on":"")+'" data-vc="'+vc+'">'+mi(icon)+'<span>'+t+'</span>'+(extra||"")+'</button>'};
+
+  /* ---- subtitle sheet ---- */
+  var offTxt=function(){return(off>0?"+":"")+off.toFixed(1)+" s"};
+  var ccView=function(){
+    if(!P)return;
+    var tile=function(vc,icon,t){return'<button type="button" class="tl" data-vc="'+vc+'">'+mi(icon)+'<span>'+t+'</span></button>'};
+    var h=head("cc","Subtitles",P.subs.length?P.subs.length+" available for this video":"None added yet")
+      +'<div class="tls">'+tile("ccfind","web","Search online")+tile("ccup","up","Upload file")+tile("subsz","size","Text size")+'</div>';
+    if(P.subs.length){
+      h+=row("set:cc:-1","off","Off",P.cc<0&&!P.tr)+P.subs.map(function(x,i){var on=P.cc===i&&!P.tr;return row("set:cc:"+i,on?"ok":"dot",esc(x.label),on)}).join("");
+      h+='<div class="syn">'+mi("sync")+'<span>Timing<small>Text too early or late?</small></span><button type="button" data-vc="ccoff:-0.5" aria-label="Show earlier">'+mi("minus")+'</button><b id="ccoffv">'+offTxt()+'</b><button type="button" data-vc="ccoff:0.5" aria-label="Show later">'+mi("plus")+'</button></div>';
+      h+='<div class="mh">'+mi("lang")+' Automatic translation</div>'+TL.map(function(l){return row("set:cc:t-"+l[0],P.tr===l[0]?"ok":"lang",l[1],P.tr===l[0])}).join("");
+    }else h+='<div class="mty">'+mi("none")+'<b>No subtitles yet</b><p>Search online or upload a .srt / .vtt file.</p></div>';
+    menu("cc",h);
+  };
+  var shift=function(d){
+    var v=$("#vid");if(!v||!P)return;
+    var t=[].slice.call(v.textTracks).filter(function(t){return t.mode!=="disabled"&&t.cues})[0];
+    if(!t){ptoast("Turn on a subtitle first",2000,"cc");return}
+    [].slice.call(t.cues).forEach(function(c){c.startTime=Math.max(0,c.startTime+d);c.endTime=Math.max(0,c.endTime+d)});
+    off=Math.round((off+d)*10)/10;var e=$("#ccoffv");if(e)e.textContent=offTxt();
+  };
+  var _load=window.ccLoad;window.ccLoad=function(i){off=0;return _load(i)};
+
+  /* ---- online search ---- */
+  var webUrl=function(){var t=cur.title+(cur.release_year?" "+cur.release_year:"");if(cur.type==="series"&&typeof ep!=="undefined"&&ep)t=cur.title+" S"+ep.season_number+" E"+ep.episode_number;return"https://www.google.com/search?q="+encodeURIComponent(t+" "+(LG.filter(function(l){return l[0]===st.lang})[0]||LG[0])[1]+" subtitles srt")};
+  var state=function(icon,t,s,retry){return'<div class="mty">'+mi(icon)+'<b>'+t+'</b><p>'+s+'</p>'+(retry?'<button type="button" class="rt2" data-vc="ccgo">Try again</button>':"")+'</div>'};
+  var list=function(){
+    if(st.state==="load")return'<div class="skl"><i></i><i></i><i></i></div>';
+    if(st.state==="err")return state("warn","Search did not work",esc(st.note),true);
+    var q=st.q.toLowerCase(),r=st.rows.map(function(x,i){return[x,i]}).filter(function(a){return!q||String(a[0].name||"").toLowerCase().indexOf(q)>=0});
+    if(!r.length)return state("none","Nothing found",st.rows.length?"No result matches your filter.":"Try another language, or search on the web.");
+    return r.map(function(a){var x=a[0];return'<button type="button" class="sres" data-vc="ccget:'+a[1]+'"><span class="sfm">'+esc(String(x.format||"srt").toUpperCase())+'</span><span class="sif"><b>'+esc(x.display||x.lang||"Subtitles")+(x.hi?' <i>HI</i>':'')+'</b><small>'+esc(x.name||cur.title)+'</small></span>'+mi("down")+'</button>'}).join("");
+  };
+  var findView=function(){
     if(typeof cur==="undefined"||!cur||!P)return;
-    msg("Searching…");
-    var b={title:cur.title,year:cur.release_year,type:cur.type,languages:lang||langs()};
+    var sub=esc(cur.title)+(cur.type==="series"&&typeof ep!=="undefined"&&ep?" · S"+ep.season_number+" E"+ep.episode_number:(cur.release_year?" · "+esc(cur.release_year):""));
+    menu("ccfind",head("web","Search online",sub,"cc")
+      +'<div class="lgs">'+LG.map(function(l){return'<button type="button" class="lg'+(l[0]===st.lang?" on":"")+'" data-vc="cclg:'+l[0]+'">'+l[1]+'</button>'}).join("")+'</div>'
+      +(st.state==="ok"&&st.rows.length>4?'<div class="flt">'+mi("find")+'<input id="ccflt" placeholder="Filter by release, e.g. 1080p WEB" value="'+esc(st.q)+'"></div>':"")
+      +'<div id="ccres">'+list()+'</div>'
+      +'<a class="web" href="'+esc(webUrl())+'" target="_blank" rel="noopener">'+mi("ext")+'<span>Search on the web<small>Download a file, then use Upload file</small></span>'+mi("right")+'</a>');
+  };
+  var redraw=function(){var m=$("#vmenu");if(m&&!m.hidden&&m.dataset.k==="ccfind")findView()};
+  var search=async function(){
+    if(!cur||!P)return;
+    var id=++st.id;st.state="load";st.rows=[];st.q="";redraw();
+    var b={title:cur.title,year:cur.release_year,type:cur.type,languages:st.lang};
     if(cur.type==="series"&&typeof ep!=="undefined"&&ep){b.season=ep.season_number;b.episode=ep.episode_number}
+    var fail=function(t){st.state="err";st.note=t};
     try{
-      var r=await sb.functions.invoke("subs-find",{body:b});
-      var d=r&&r.data;
-      if(r&&r.error&&!d)return msg("Could not reach the subtitle service. Check your connection and try again.");
-      if(d&&d.error==="not_configured")return msg("Online subtitles are not set up yet. The site owner must add the subtitle keys in Supabase.");
-      if(d&&d.error==="title_not_found")return msg("This title was not found in the subtitle database.");
-      if(!d||d.error)return msg("Subtitle search failed. Try again later.");
-      found=d.rows||[];
-      if(!found.length)return msg("No subtitles found for this title in that language.");
-      menu(back+found.map(function(x,i){return'<button data-vc="ccget:'+i+'">'+esc(x.display||x.lang)+(x.hi?" (HI)":"")+'<em>'+esc((x.name||x.format||"").slice(0,40))+'</em></button>'}).join(""));
-    }catch(e){msg("Subtitle search failed. Try again later.")}
+      var r=await sb.functions.invoke("subs-find",{body:b}),d=r&&r.data;
+      if(id!==st.id)return;
+      if(!d)fail("Could not reach the subtitle service. Check your connection.");
+      else if(d.error==="not_configured")fail("The subtitle key is not saved in Supabase yet. You can still search on the web below.");
+      else if(d.error==="title_not_found")fail("This title was not found in the subtitle database.");
+      else if(d.error==="bad_key")fail("The subtitle service did not accept the saved key.");
+      else if(d.error)fail("The subtitle service had a problem. Try again later.");
+      else{st.state="ok";st.rows=d.rows||[]}
+    }catch(e){if(id!==st.id)return;fail("Could not reach the subtitle service. Check your connection.")}
+    redraw();
   };
   var get=async function(i){
-    var x=found[i];if(!x||!P)return;
+    var x=st.rows[i];if(!x||!P)return;
     ptoast("Downloading subtitles…",1500,"cc");
     try{
-      var r=await sb.functions.invoke("subs-find",{body:{fetch:x.url}});
+      var r=await sb.functions.invoke("subs-find",{body:{fetch:x.ref||x.url,provider:x.provider||"wyzie"}});
       var t=r&&r.data&&r.data.text;if(!t)throw 0;
       var u=URL.createObjectURL(new Blob([srt2vtt(t)],{type:"text/vtt"}))+"#f.vtt";
       P.subs.push({label:(x.display||x.lang||"Subtitles")+" (online)",url:u});
-      await ccLoad(P.subs.length-1);var m=$("#vmenu");if(m)m.hidden=true;
+      await ccLoad(P.subs.length-1);$("#vmenu").hidden=true;
       ptoast("Subtitles added",1800,"cc");
     }catch(e){ptoast("Could not download that subtitle",2500,"cc")}
   };
+  document.addEventListener("input",function(e){if(e.target&&e.target.id==="ccflt"){st.q=e.target.value;$("#ccres").innerHTML=list()}});
+
+  /* ---- sleep timer and repeat ---- */
+  var SL=[["0","Off"],["15","15 minutes"],["30","30 minutes"],["45","45 minutes"],["60","1 hour"]];
+  var sleepView=function(){menu("sleep",head("sleep","Sleep timer","Pause the video after a while","set")+SL.map(function(s){return row("slp:"+s[0],s[0]===sleepV?"ok":"sleep",s[1],s[0]===sleepV)}).join(""))};
+  var sleepSet=function(v){
+    clearTimeout(sleepT);sleepV=v;
+    if(+v)sleepT=setTimeout(function(){sleepV="0";var x=$("#vid");if(x&&!x.paused){x.pause();ptoast("Sleep timer: paused",4000,"sleep")}},v*6e4);
+    ptoast(+v?"Video will pause in "+v+" minutes":"Sleep timer off",1800,"sleep");sleepView();
+  };
+  var extras=function(){
+    var m=$("#vmenu"),v=$("#vid");if(!m||m.hidden||!v||m.querySelector("[data-vc='loop']"))return;
+    var at=m.querySelector("[data-vc='m:enh']");if(!at)return;
+    var s=SL.filter(function(x){return x[0]===sleepV})[0];
+    at.innerHTML=mi("tune")+"<span>Sound and picture</span>";
+    at.insertAdjacentHTML("beforebegin",row("m:cc","cc","Subtitles",false,mi("right"))+row("m:sleep","sleep","Sleep timer",false,'<b>'+(sleepV==="0"?"Off":s[1])+'</b>')+row("loop","loop","Repeat video",false,swh(v.loop)));
+  };
+
   var _sm=window.showMenu;
   window.showMenu=function(kind){
+    var m=$("#vmenu");
+    if(kind==="cc"){var same=m&&!m.hidden&&m.dataset.k==="cc";closePops();if(!same)ccView();return}
+    if(kind==="sleep"){sleepView();return}
     _sm.apply(this,arguments);
-    if(kind==="cc"){var m=$("#vmenu");if(m&&!m.hidden&&!m.querySelector("[data-vc='ccfind']"))m.insertAdjacentHTML("beforeend",'<button data-vc="ccfind" class="ccfind">\u{1F50E} Find subtitles online</button>')}
+    if(kind==="set")extras();
   };
   var _v=window.vctl;
   window.vctl=function(a){
-    var p=String(a).split(":");
-    if(p[0]==="ccfind"){search();return}
+    var p=String(a).split(":"),v=$("#vid");
+    if(!v||!P)return _v(a);
+    if(a==="m:cc"){var m=$("#vmenu");if(m&&!m.hidden&&m.dataset.k==="ccfind"){ccView();return}showMenu("cc");return}
+    if(a==="m:sleep"){sleepView();return}
+    if(a==="m:set"){var n=$("#vmenu");if(n&&!n.hidden&&n.dataset.k==="sleep")n.hidden=true;showMenu("set");return}
+    if(p[0]==="ccfind"){findView();if(st.state==="idle"||st.key!==cur.id+"|"+(typeof ep!=="undefined"&&ep?ep.id:"")){st.key=cur.id+"|"+(typeof ep!=="undefined"&&ep?ep.id:"");search()}return}
+    if(p[0]==="ccgo"){search();return}
+    if(p[0]==="cclg"){st.lang=p[1];search();return}
     if(p[0]==="ccget"){get(+p[1]);return}
-    return _v(a);
+    if(p[0]==="ccup"){ccFile().click();return}
+    if(p[0]==="ccoff"){shift(+p[1]);return}
+    if(p[0]==="slp"){sleepSet(p[1]);return}
+    if(p[0]==="loop"){v.loop=!v.loop;var q=$("#vmenu");showMenu("set");if(q.hidden)showMenu("set");return}
+    _v(a);
+    if(p[0]==="tog")extras();
   };
 })();
 </script>
