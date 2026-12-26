@@ -1582,6 +1582,11 @@ body.gap-off .gapl{display:none}body.gap-off .gax .gx1{display:none}body.gap-off
 .mrt{font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mrm{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.82rem;color:var(--mute)}
 .mrm>*{font-style:normal}.mrm>*+*{border-left:1px solid var(--line);margin-left:8px;padding-left:8px}.mrm em{color:var(--ac);font-weight:700}.mrm em svg{width:14px;height:14px;margin:0 3px -2px 0}
+/* phones: Search is its own page, opened from the icon on Home (no Search button in the bottom bar) */
+@media (max-width:899px) and (pointer:coarse),(max-width:699px){
+  #nav button[data-v=search]{display:none}
+  body.sv #nav{display:none}
+}
 </style>
 <style>
 /* simple player controls */
@@ -2511,6 +2516,7 @@ function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===({settings:"me",dash:"me",local:"me",history:"me",help:"me",highlights:"home",actor:"home",shelf:"home"}[view]||view)));
   $("#nav [data-v=me] span").innerHTML=user?`<i class="navav" style="background:var(--ac)">${esc(initials())}</i>`:ME_SVG;
+  document.body.classList.toggle("sv",view==="search");
   document.body.classList.toggle("hh",view==="home"&&!!document.querySelector(".hero"));
   if(view==="home")setupHero();
 }
