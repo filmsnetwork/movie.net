@@ -2277,7 +2277,7 @@ function homeM(l,fs){
     if(!chips.includes(mChip[type]))mChip[type]="All";
     const c=mChip[type],list=c==="All"?all:all.filter(m=>regs.includes(c)?R(m)===c:(m.genres||[]).includes(c));
     keep("t-"+type,title,list);
-    return`<section>${head("t-"+type,title)}<div class="mchips">${chips.map(g=>`<button type="button" class="${g===c?"on":""}" data-act="mchip" data-s="${type}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div><div class="mbr">${list.slice(0,12).map(mcard).join("")}</div></section>`;
+    return`<section>${head("t-"+type,title)}<div class="mchips">${chips.map(g=>`<button type="button" class="${g===c?"on":""}" data-act="mchip" data-s="${type}" data-mg="${esc(g)}">${esc(g)}</button>`).join("")}</div><div class="mbr">${list.slice(0,12).map(mcard).join("")}</div></section>`;
   };
   const grid=(id,title,list)=>list.length<3?"":(keep(id,title,list),`<section>${head(id,title)}<div class="${list.length<6?"mbr":"mbg"}">${list.slice(0,18).map(mcard).join("")}</div></section>`);
   /* category icons under the search box */
@@ -3138,7 +3138,7 @@ document.addEventListener("click",async e=>{
     else if(a==="abck")navBack(()=>{view=actorFrom||"home";render();scrollTo(0,0)},h=>h.view==="actor"||h.view==="shelf")
     else if(a==="shelf")openShelf(d.hs);
     else if(a==="hptab"){hpTab=d.hk;render()}
-    else if(a==="mchip"){mChip[d.s]=d.g;const y=scrollY;render();scrollTo(0,y)}
+    else if(a==="mchip"){mChip[d.s]=d.mg;const y=scrollY;render();scrollTo(0,y)}
     else if(a==="hpgo"){const t=document.getElementById("hs-"+d.hg);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
     else if(a==="remind"){cur=movies.find(x=>String(x.id)===d.mid);if(cur)toggle("watchlist",el).then(()=>{const on=lists.watchlist.has(d.mid);document.querySelectorAll(`.rem[data-mid="${CSS.escape(d.mid)}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=on?"Reminded":"Remind me"});cur=null})}
     else if(a==="fsopen")fsOpen();
